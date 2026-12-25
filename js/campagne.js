@@ -155,7 +155,10 @@
     $('bilan').hidden = true;
     app.debut = BZ.horloge.maintenant();
     app.base = app.memoire = null;
+    // de nouveaux adversaires à chaque fois qu'on ouvre le niveau ; les mêmes quand on recommence
+    if (!encore) BZ.tirerGens(n, BZ.Sauvegarde.derniers());
     app._ouvrir(BZ.creerNiveau(n, app.ecrans.o.style));
+    BZ.Sauvegarde.garderDerniers(app.jeu.etat.bonshommes.slice(1));
     this.texte = '';
     this.maj();
     $('passe').hidden = false;

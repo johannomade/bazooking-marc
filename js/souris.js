@@ -1,9 +1,9 @@
-/* Les gestes de Marc sur la scène, traduits en ordres pour le moteur.
+/* Les gestes de Yo sur la scène, traduits en ordres pour le moteur.
    Bouton droit : clic = marcher jusque-là (ou câble). Il ne tire jamais.
    Double-clic droit : saut avant, avec une roulade en l'air. Le premier clic lance la marche, le saut part dès le deuxième appui.
    Bouton gauche : maintenu = viser et charger, relâché = tirer (ou couper-coller). Il ne fait jamais marcher ni sauter.
    Un clic gauche trop bref ne tire pas : pas de coup parti par accident.
-   Quand c'est à Marc, le premier clic n'importe où prend le tour, et ne fait rien d'autre. */
+   Quand c'est à Yo, le premier clic n'importe où prend le tour, et ne fait rien d'autre. */
 (function () {
   'use strict';
   var BZ = (window.BZ = window.BZ || {});

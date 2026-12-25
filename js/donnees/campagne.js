@@ -3,7 +3,7 @@
      indice       montré par le bouton « Indice »
      yo           [x, y] : il est posé sur ce qu'il y a dessous
      ennemis      [x, y, points de vie]
-     armes        { arme: nombre }, et cables, drones
+     armes        { arme: nombre } ; les câbles et le drone de départ s'y ajoutent partout
      caisses      [x, y, arme] : une caisse d'armes, qui saute quand une explosion la touche
      carte.vue    [gauche, haut, droite, bas] : ce que montre la caméra
    Règles : les autres ne jouent jamais, pas de chrono, pas de vent, et tomber du bureau tue.
@@ -178,7 +178,7 @@
       but: 'Tu es au fond du trou, {A} te regarde d’en haut, avec deux cents points de vie.',
       indice: 'Laisse la clé USB au fond, sors avec le drone, passe à sa gauche et fais-le tomber dessus.',
       yo: [1960, 1100], ennemis: [[1830, 780, 200]],
-      armes: { cle: 1, tampon: 1 }, drones: 1,
+      armes: { cle: 1, tampon: 1 },
       carte: carte('La clé du problème', [1100, 380, 2440, 1330], [{ x: 1220, l: 1040, couleur: BLEU }], [
         { type: 'ecran', x: 1250, y: 1180, l: 300, h: 330, pied: 100 },
         acier(1640, 1180, 240, 340, 'RÉUNION'),
@@ -190,7 +190,7 @@
       but: 'Un puits, trois collègues au fond, une batterie qui chauffe. Cinq secondes de vol en tout.',
       indice: 'Vole au-dessus du puits, relâche le drone et pose la batterie pendant la descente. Garde du courant pour repartir.',
       yo: [1240, 1000], ennemis: [[1780, 1100, 130], [1850, 1100, 130], [1920, 1100, 130]],
-      armes: { batterie: 1 }, drones: 1,
+      armes: { batterie: 1 },
       carte: carte('Drone de livraison', [900, 240, 2420, 1330], [{ x: 1000, l: 1300, couleur: NOIR }], [
         { type: 'dossiers', x: 1040, y: 1180, l: 150, couches: [
           { d: 0, l: 150, h: 40, c: '#f3b13c' }, { d: 8, l: 140, h: 36, c: '#4f9bd9' }, { d: -4, l: 146, h: 40, c: '#69b85a' }] },
@@ -200,10 +200,10 @@
     },
     {
       nom: 'Le grand écart',
-      but: 'Le vide au milieu, eux en face, et un seul câble réseau.',
+      but: 'Le vide au milieu, eux en face, et des câbles réseau pour passer.',
       indice: 'Accroche le câble à la poutre, balance-toi, et lâche quand tu remontes de l’autre côté.',
       yo: [1330, 1000], ennemis: [[2070, 1000, 100], [2125, 1000, 100]],
-      armes: { tampon: 1 }, cables: 1,
+      armes: { tampon: 1 },
       carte: carte('Le grand écart', [980, 330, 2520, 1330], [{ x: 1080, l: 360, couleur: BOIS }, { x: 1960, l: 460, couleur: BOIS }], [
         { type: 'pot', x: 1110, y: 1180, l: 100, h: 130 },
         acier(1400, 640, 600, 30, 'RÉSEAU'),
@@ -215,7 +215,7 @@
       but: 'Trois grévistes dans une nacelle au-dessus du vide. Aucune passerelle.',
       indice: 'Accroche le câble juste au-dessus d’eux et remonte, curseur en haut. Maintiens le clic pour lâcher la batterie, puis remonte encore.',
       yo: [1290, 1000], ennemis: [[1740, 960, 90], [1790, 960, 90], [1840, 960, 90]],
-      armes: { batterie: 1 }, cables: 1,
+      armes: { batterie: 1 },
       carte: carte('Nacelle en grève', [960, 240, 2620, 1330], [{ x: 1060, l: 360, couleur: VERT }, { x: 2160, l: 360, couleur: VERT }], [
         { type: 'postit', x: 1100, y: 1180, l: 118, h: 88, couleur: '#ff8fc0' },
         acier(1420, 520, 760, 30, 'EN GRÈVE'),
@@ -230,7 +230,7 @@
       but: 'Dernier étage. Une secrétaire sur la réserve, un vigile au bord du vide, et le patron dans sa cage d’acier.',
       indice: 'Une arme pour chacun : la roquette pour la caisse, le tampon pour le vigile (il faut traverser), et les ciseaux pour muter le patron dans le vide.',
       yo: [1130, 1000], ennemis: [[1760, 600, 90], [2010, 1000, 120], [2420, 1100, 300]],
-      armes: { bazooka: 1, tampon: 1, copier: 1 }, cables: 1,
+      armes: { bazooka: 1, tampon: 1, copier: 1 },
       caisses: [[1810, 600, 'ram']],
       carte: carte('Le bureau du patron', [820, 280, 2720, 1330], [{ x: 920, l: 400, couleur: NOIR }, { x: 1880, l: 760, couleur: ROUGE }], [
         { type: 'classeur', x: 950, y: 1180, l: 60, h: 190, couleur: '#e2574c', texte: 'SECRET' },
@@ -264,7 +264,7 @@
   BZ.niveau = function (n) {
     return (typeof n === 'number' && BZ.NIVEAUX[n - 1]) || null;
   };
-  /* Les réglages d'un niveau ne dépendent pas de ceux de Marc : le même coup donne toujours le même résultat. */
+  /* Les réglages d'un niveau ne dépendent pas de ceux de Yo : le même coup donne toujours le même résultat. */
   BZ.optionsCampagne = function (n, style) {
     return {
       campagne: n, style: style || 'anime', mode: 'br', rythme: 'epileptique', joueurs: 8, frags: 0,
@@ -274,17 +274,27 @@
   BZ.creerNiveau = function (n, style) {
     return BZ.Jeu.creer(BZ.optionsCampagne(n, style), n);
   };
-  /* Les adversaires du niveau, dans l'ordre ; {A}, {B}, {C} dans les textes sont leurs prénoms. */
+  /* Les adversaires du niveau, dans l'ordre ; {A}, {B}, {C} dans les textes sont leurs prénoms, {moi} celui du joueur. */
+  var tires = {}; // niveau -> les cinq prénoms tirés au sort ; sans tirage, toujours les mêmes
+  function collegue(n, i) {
+    return (tires[n] && tires[n][i]) || BZ.autres()[(n * 3 + i + 1) % 16];
+  }
   BZ.gensNiveau = function (n) {
     return BZ.NIVEAUX[n - 1].ennemis.map(function (_, i) {
-      return BZ.COMBATTANTS[(n * 3 + i + 1) % 16];
+      return collegue(n, i);
     });
   };
+  /* Tire au sort les adversaires du niveau. Les règles n'en dépendent pas : la solution reste bonne. */
+  BZ.tirerGens = function (n, derniers) {
+    var l = BZ.autres().filter(function (f) {
+      return !f.reserve;
+    });
+    l = BZ.melanger({ rng: Math.floor(Math.random() * 2e9) }, l);
+    tires[n] = BZ.nouveauxDabord(l, derniers).slice(0, 5);
+  };
   BZ.texteNiveau = function (n, txt) {
-    var g = BZ.gensNiveau(n);
-    return txt.replace(/\{([A-E])\}/g, function (_, l) {
-      var b = g['ABCDE'.indexOf(l)] || BZ.COMBATTANTS[(n * 3 + 1 + 'ABCDE'.indexOf(l)) % 16];
-      return b.nom;
+    return txt.replace(/\{moi\}/g, BZ.nomMoi()).replace(/\{([A-E])\}/g, function (_, l) {
+      return collegue(n, 'ABCDE'.indexOf(l)).nom;
     });
   };
   /* Rejoue la solution d'un niveau : true si elle gagne encore. */

@@ -258,7 +258,7 @@
         if (v.par != null) f.texte(v.x, v.y - 162, '+1 KILL', '#ff4b3e', 30, 2);
         if (v.par != null) {
           var k = j.b(v.par);
-          if (j.etat.options.mode === 'br') f.texte(k.x, k.y - 128, '+1 frag', '#7dff8a', 30, 2);
+          if (j.etat.options.mode === 'br') f.texte(k.x, k.y - 128, '+1 FRAG', '#7dff8a', 30, 2);
         }
         break;
       case 'saut':
@@ -952,7 +952,7 @@
       poses = [],
       zone = this.cam.zone(),
       pan = this.fond.panneaux || [];
-    // celui qui joue et Marc gardent leur place ; les autres étiquettes se décalent vers le haut
+    // celui qui joue et Yo gardent leur place ; les autres étiquettes se décalent vers le haut
     l.slice()
       .sort(function (p, q) {
         return (q === actif) - (p === actif) || q.humain - p.humain || q.y - p.y;

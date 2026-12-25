@@ -32,6 +32,10 @@
   function reparer(e) {
     e.options = BZ.Options.verifier(e.options);
     e.bonshommes.forEach(function (b) {
+      if (b.nom === 'Jordan') b.nom = 'Jordane';
+      BZ.COMBATTANTS.forEach(function (f) {
+        if (f.nom === b.nom) b.tete = f.tete;
+      });
       BZ.ARMES.forEach(function (a) {
         if (b.munitions[a.id] == null) b.munitions[a.id] = a.bonus || e.options.armes[a.id] === false ? 0 : a.quantite;
       });
@@ -65,10 +69,36 @@
 
   BZ.Sauvegarde = {
     options: function () {
-      return BZ.Options.verifier(lire('options'));
+      var o = lire('options');
+      // une seule fois : les réglages gardés avant le 25/12/2026 passent à 3 câbles et 1 drone
+      if (o && !lire('outils')) {
+        o.cables = 3;
+        o.drones = 1;
+        ecrire('options', o);
+        ecrire('outils', 1);
+      }
+      return BZ.Options.verifier(o);
     },
     garderOptions: function (o) {
       ecrire('options', o);
+      ecrire('outils', 1);
+    },
+    /* Le prénom du personnage choisi. */
+    moi: function () {
+      return lire('moi') || BZ.YO.nom;
+    },
+    garderMoi: function (nom) {
+      ecrire('moi', nom);
+    },
+    /* Les adversaires de la dernière partie : la suivante prend les autres d'abord. */
+    derniers: function () {
+      var l = lire('derniers');
+      return Array.isArray(l) ? l : [];
+    },
+    garderDerniers: function (bonshommes) {
+      ecrire('derniers', bonshommes.map(function (b) {
+        return b.nom;
+      }));
     },
     sons: function () {
       return lire('sons') || { musique: true, tout: true };

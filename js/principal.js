@@ -71,7 +71,7 @@
       requestAnimationFrame(image);
       var dt = Math.min(0.25, (m - avant) / 1000);
       if (dt <= 0) return;
-      // la partie attend Marc : une image sur deux suffit, le PC se repose
+      // la partie attend Yo : une image sur deux suffit, le PC se repose
       if (t.calme() && dt < 0.028) return;
       avant = m;
       if (Math.abs(dt - 1 / 60) < 0.004) dt = 1 / 60;
@@ -84,7 +84,7 @@
       t.rendu.dessiner();
     }
     requestAnimationFrame(image);
-    // onglet caché : la partie continue, sans dessin, jusqu'au tour de Marc
+    // onglet caché : la partie continue, sans dessin, jusqu'au tour de Yo
     var cache = performance.now();
     setInterval(function () {
       var m = performance.now(),
@@ -113,7 +113,7 @@
   P.scene = function () {
     return this.revue ? this.revue.jeu : this.jeu;
   };
-  /* La partie, seulement si Marc a la main en ce moment. */
+  /* La partie, seulement si Yo a la main en ce moment. */
   P.jeuDeYo = function () {
     if (this.ecran !== 'jeu' || this.revue || this.cine || !this.jeu || this.jeu.etat.fini) return null;
     var e = this.jeu.etat,
@@ -213,7 +213,8 @@
     BZ.Son.musique(true);
   };
   P.commencer = function (options, graine, boss) {
-    var j = BZ.Jeu.creer(options, graine == null ? Math.floor(Math.random() * 2e9) : graine);
+    var j = BZ.Jeu.creer(options, graine == null ? Math.floor(Math.random() * 2e9) : graine, { derniers: BZ.Sauvegarde.derniers() });
+    BZ.Sauvegarde.garderDerniers(j.etat.bonshommes.slice(1));
     this.debut = BZ.horloge.maintenant();
     this.base = null;
     this.memoire = null;
@@ -309,7 +310,7 @@
     });
   };
 
-  /* ------------------------------------------------ actions de Marc */
+  /* ------------------------------------------------ actions de Yo */
   P.accepter = function () {
     if (!this.jeu || this.revue || !this.jeu.actif().humain) return;
     if (this.jeu.ordonner({ type: 'accepter' })) {
@@ -605,7 +606,7 @@
       this._evenements(j, false, !!(q.film || q.solution));
     }
   };
-  /* Page cachée : mêmes pas, sans images ni bruits, jusqu'au tour de Marc. */
+  /* Page cachée : mêmes pas, sans images ni bruits, jusqu'au tour de Yo. */
   P.avancerCache = function (dt) {
     if (!this.jeu) return;
     if (this.revue && this.revue.film) this.finRevoir();

@@ -318,6 +318,7 @@
     vieuxAccepter = A.accepter;
   A._ouvrir = function (jeu) {
     vieuxOuvrir.call(this, jeu);
+    $('haut').classList.remove('ouvert');
     if (!mobile) return;
     if (!jeu.puzzle()) this.rendu.cam.table = false; // petit écran : on commence de près, sauf en campagne où il faut voir tout le puzzle
     if (this.ui.plie === undefined) this.ui.plie = true; // le volet des commentaires s'ouvre avec son bouton

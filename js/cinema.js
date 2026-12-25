@@ -35,7 +35,7 @@
     ctx.fillRect(0, h - b, l, b);
   }
 
-  /* ---- intro : la table au petit matin, les adversaires, puis Marc et le premier coup ---- */
+  /* ---- intro : la table au petit matin, les adversaires, puis Yo et le premier coup ---- */
   function Intro(app) {
     this.app = app;
     this.t = 0;

@@ -52,13 +52,13 @@
     [409, 'rate', 'Bravo {A}, la moquette n’a rien vu venir.', 'Bravo, la moquette n’a rien vu venir.'],
     [410, 'rate', 'Ce tir de {A} sera évoqué à l’entretien annuel.', 'Ce tir sera évoqué à l’entretien annuel.'],
     [411, 'rate', '{A} a respecté les distances de sécurité avec sa cible.', 'Les distances de sécurité avec la cible sont respectées.'],
-    [421, 'rateYo', 'Marc, la cible était de l’autre côté. De la semaine.', 'La cible était de l’autre côté. De la semaine.'],
-    [422, 'rateYo', 'Encore une pièce jointe oubliée : la cible.', 'Encore une pièce jointe oubliée : la cible.'],
-    [423, 'rateYo', 'Marc a tiré. L’univers a poliment décliné l’invitation.', 'Tir effectué. L’univers a poliment décliné l’invitation.'],
-    [424, 'rateYo', 'Superbe tir, Marc. Personne n’a été dérangé.', 'Superbe tir. Personne n’a été dérangé.'],
-    [425, 'rateYo', 'Marc, la souris fonctionne. On a vérifié. Désolé.', 'La souris fonctionne. On a vérifié. Désolé.'],
-    [426, 'rateYo', 'Marc, on dira que c’était le vent. Le vent, lui, nie tout.', 'On dira que c’était le vent. Le vent, lui, nie tout.'],
-    [427, 'rateYo', 'Marc vient de décorer le bureau. Sobre, mais troué.', 'Le bureau est redécoré. Sobre, mais troué.'],
+    [421, 'rateYo', '{A}, la cible était de l’autre côté. De la semaine.', 'La cible était de l’autre côté. De la semaine.'],
+    [422, 'rateYo', 'Le Maître du jeu maîtrise surtout le « du ».', 'Le Maître du jeu maîtrise surtout le « du ».'],
+    [423, 'rateYo', '{A} a tiré. L’univers a poliment décliné l’invitation.', 'Tir effectué. L’univers a poliment décliné l’invitation.'],
+    [424, 'rateYo', 'Superbe tir, {A}. Personne n’a été dérangé.', 'Superbe tir. Personne n’a été dérangé.'],
+    [425, 'rateYo', '{A}, la souris fonctionne. On a vérifié. Désolé.', 'La souris fonctionne. On a vérifié. Désolé.'],
+    [426, 'rateYo', '{A}, on dira que c’était le vent. Le vent, lui, nie tout.', 'On dira que c’était le vent. Le vent, lui, nie tout.'],
+    [427, 'rateYo', '{A} vient de décorer le bureau. Sobre, mais troué.', 'Le bureau est redécoré. Sobre, mais troué.'],
 
     /* ---- beau coup ---- */
     [501, 'grosDegats', '{A} vient d’envoyer un message de haute importance à {B}.', 'Message envoyé avec une haute importance.'],
@@ -156,8 +156,8 @@
     [1102, 'leader', '{A} devient responsable du chaos par intérim.', 'Nouveau responsable du chaos, par intérim.'],
     [1111, 'victoire', '{A} gagne ! Prime de fin d’année : une agrafeuse.', 'Victoire ! Prime de fin d’année : une agrafeuse.'],
     [1112, 'victoire', '{A} est l’employé du mois. Du champ de ruines, aussi.', 'L’employé du mois. Du champ de ruines, aussi.'],
-    [1121, 'defaite', '{A} l’emporte. Marc recevra un compte rendu.', 'C’est perdu. Un compte rendu suivra.'],
-    [1122, 'defaite', 'Victoire de {A}. Marc était « en déplacement », on dira.', 'C’est perdu. On dira que c’était un déplacement.'],
+    [1121, 'defaite', '{A} l’emporte. {moi} recevra un compte rendu.', 'C’est perdu. Un compte rendu suivra.'],
+    [1122, 'defaite', 'Victoire de {A}. {moi} était « en déplacement », on dira.', 'C’est perdu. On dira que c’était un déplacement.'],
     [1131, 'egalite', 'Égalité. On refait une réunion pour décider.', 'Égalité. On refait une réunion pour décider.'],
     [1132, 'egalite', 'Égalité : tout le monde a perdu, équitablement.', 'Égalité : tout le monde a perdu, équitablement.']
   ];

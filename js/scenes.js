@@ -64,7 +64,7 @@
     /* 1. Premier jour : à peine arrivé, le collègue se barricade. */
     {
       d: 6.4, mur: '#7fb0c6', sol: '#4c5a78',
-      textes: [[0, 2.6, 'Premier jour. Marc vient faire connaissance.'], [2.8, 6.3, '{A} préfère le télétravail. Même sur place.']],
+      textes: [[0, 2.6, 'Premier jour. {moi} vient faire connaissance.'], [2.8, 6.3, '{A} préfère le télétravail. Même sur place.']],
       actes: function (a) {
         a.humeur(0, [0], 'salue', 3);
         a.humeur(0, [1], 'regarde', 2);
@@ -90,7 +90,7 @@
           k.c.rect(690, 610, 130, 90, { f: '#d9a066', e: 5 });
           k.c.texte('Affaires', 755, 655, 24, { f: '#7a4623' });
         }
-        k.bulle(660, 470, 'Bonjour, moi c’est Marc !', 40, 0.4, 2.4);
+        k.bulle(660, 470, 'Bonjour, moi c’est {moi} !', 40, 0.4, 2.4);
         k.bulle(1230, 330, 'Je suis en réunion !', 42, 3.3, 5);
         k.bulle(660, 440, 'J’ai apporté un cadeau.', 42, 4.6, 6.4);
       }
@@ -265,7 +265,7 @@
     /* 6. Les objectifs doivent être alignés : photo de groupe. */
     {
       d: 6.4, mur: '#a99bd6', sol: '#524a7c',
-      textes: [[0, 2.8, 'Séminaire : « Alignons nos objectifs ».'], [3, 6.3, 'Marc a pris la consigne au pied de la lettre.']],
+      textes: [[0, 2.8, 'Séminaire : « Alignons nos objectifs ».'], [3, 6.3, '{moi} a pris la consigne au pied de la lettre.']],
       actes: function (a) {
         a.humeur(0, [1, 2, 3], 'salue', 3.6);
         a.son(1.4, { t: 'introPouet', h: 1.4 });
@@ -303,7 +303,7 @@
     /* 7. Le coffre, et la mobilité interne aux ciseaux. */
     {
       d: 6.8, mur: '#6d6480', sol: '#3b344c',
-      textes: [[0, 2.6, 'Marc voulait un bureau fermé.'], [2.8, 5, 'Heureusement, il existe la mobilité interne.'], [5.1, 6.7, 'Une procédure simple et rapide.']],
+      textes: [[0, 2.6, '{moi} voulait un bureau fermé.'], [2.8, 5, 'Heureusement, il existe la mobilité interne.'], [5.1, 6.7, 'Une procédure simple et rapide.']],
       actes: function (a) {
         a.humeur(0, [0], 'regarde', 1);
         a.son(0.9, { t: 'introBonk' });
@@ -545,7 +545,7 @@
     /* 13. Tarzan du réseau. */
     {
       d: 6.4, mur: '#7fb58c', sol: '#3e5f4a',
-      textes: [[0, 2.5, 'Entre les deux services, un léger fossé.'], [2.7, 6.3, 'Marc est très à l’aise avec le réseau.']],
+      textes: [[0, 2.5, 'Entre les deux services, un léger fossé.'], [2.7, 6.3, '{moi} est très à l’aise avec le réseau.']],
       actes: function (a) {
         a.humeur(0, [1, 2], 'moque', 3);
         a.son(0.5, { t: 'introGrillon' });
@@ -631,7 +631,7 @@
         });
         c.rect(430, 690 + b, 940, 40, { f: '#8d9ab5', e: 7, h: 10 });
         c.trait([430, 590 + b, 1370, 590 + b], { s: '#ffcf4a', e: 11 });
-        // Marc descend, la tête en bas
+        // Yo descend, la tête en bas
         i = k.l(k.r(3.3, 4.2));
         if (i > 0) {
           x = 230;
@@ -695,7 +695,7 @@
           c.texte('Kiki', 937, 620, 26, { f: '#fff3e2' });
         }
         k.un(0, 330, 780, 5, 1, k.u > 5.8 ? { tir: { arme: 'bazooka', angle: -0.12 } } : null);
-        k.bulle(1130, 270, 'Je t’attendais, Marc.', 46, 2.9, 4.6);
+        k.bulle(1130, 270, 'Je t’attendais, {moi}.', 46, 2.9, 4.6);
         k.bulle(1130, 270, 'Tu as dix minutes de retard.', 40, 4.8, 6.3);
         k.bulle(350, 410, 'Je viens pour l’augmentation.', 42, 5.9, 8);
       }
@@ -803,7 +803,7 @@
     if (t.t >= this.s.d + CARTE) this.passer();
   };
 
-  /* Après la scène : la vraie carte, des adversaires jusqu'à Marc. */
+  /* Après la scène : la vraie carte, des adversaires jusqu'à Yo. */
   P._carte = function () {
     var r = this.app.rendu,
       cam = r.cam,
@@ -898,6 +898,7 @@
       },
       bulle: function (x, y, txt, T, d, f) {
         if (!txt || u < d || u > f) return;
+        txt = txt.replace('{moi}', BZ.nomMoi());
         // la bulle reste dans l'image
         ctx.font = 'bold ' + T + 'px ' + BZ.POLICES[s];
         var w = ctx.measureText(txt).width / 2 + T;

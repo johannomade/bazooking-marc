@@ -1,5 +1,5 @@
 /* =====================================================================
-   LES ARMES DE BAZOOKING — c'est ICI que Marc règle tout.
+   LES ARMES DE BAZOOKING — c'est ICI que Yo règle tout.
    ---------------------------------------------------------------------
    Changer un chiffre, retirer un bloc { ... } ou en ajouter un d'un type
    existant suffit : le menu, la barre d'armes, l'ordinateur et les
@@ -203,7 +203,7 @@
 
   /* ---------- L'outil, les caisses et les autres chiffres ---------- */
   BZ.REGLAGES = {
-    enPlusPourYo: { etudiant: 2 }, // armes bonus que Marc a dès le début de la partie
+    enPlusPourYo: { etudiant: 2 }, // armes bonus que Yo a dès le début de la partie
     pause: 1,               // secondes de calme après chaque tir, avant le tour suivant
     cable: {
       nom: 'Câble réseau',

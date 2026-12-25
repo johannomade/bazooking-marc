@@ -23,7 +23,7 @@
   BZ.Jeu = Jeu;
 
   /* ------------------------------------------------ création */
-  /* reglesTest : { ordi: true } fait jouer tout le monde par l'ordinateur. */
+  /* reglesTest : { ordi: true } fait jouer tout le monde par l'ordinateur ; { derniers: [noms] } évite les adversaires de la partie d'avant. */
   Jeu.creer = function (options, graine, reglesTest) {
     var o = BZ.Options.verifier(options),
       test = reglesTest || {};
@@ -64,7 +64,7 @@
       n,
       i,
       eq;
-    var fiches = BZ.melanger(e, BZ.COMBATTANTS);
+    var fiches = BZ.nouveauxDabord(BZ.melanger(e, BZ.autres()), test.derniers);
     fiches = fiches
       .filter(function (f) {
         return !f.reserve;
@@ -77,7 +77,7 @@
     if (j.niveau) j._monterNiveau();
     else if (o.mode === 'br') {
       n = o.joueurs;
-      for (i = 0; i < n; i++) j._creerBonhomme(i, i === 0 ? BZ.YO : fiches[i - 1], i, i === 0 && !test.ordi);
+      for (i = 0; i < n; i++) j._creerBonhomme(i, i === 0 ? BZ.moi() : fiches[i - 1], i, i === 0 && !test.ordi);
       e.ordre = BZ.melanger(
         e,
         e.bonshommes.map(function (b) {
@@ -89,7 +89,7 @@
       for (eq = 0; eq < o.equipes; eq++) e.equipes.push({ id: eq, dernier: -1, arme: null });
       for (i = 0; i < n; i++) {
         eq = i % o.equipes;
-        j._creerBonhomme(i, i === 0 ? BZ.YO : fiches[i - 1], eq, eq === 0 && !test.ordi);
+        j._creerBonhomme(i, i === 0 ? BZ.moi() : fiches[i - 1], eq, eq === 0 && !test.ordi);
       }
       e.ordre = BZ.melanger(
         e,
@@ -98,7 +98,7 @@
         })
       );
     }
-    if (o.sable) e.ordre = [0]; // bac à sable : c'est toujours à Marc
+    if (o.sable) e.ordre = [0]; // bac à sable : c'est toujours à Yo
     if (!j.niveau) j._placerTous();
     j._prevoirBoss();
     j._avancer();
@@ -202,15 +202,15 @@
   P.narratif = function () {
     return !!BZ.NARRATIF && this.etat.options.rythme === 'narratif';
   };
-  /* Bac à sable : Marc joue sans arrêt, toutes les armes à l'infini, sans chrono ; les autres servent de cibles. */
+  /* Bac à sable : Yo joue sans arrêt, toutes les armes à l'infini, sans chrono ; les autres servent de cibles. */
   P.sable = function () {
     return !!this.etat.options.sable;
   };
-  /* Campagne solo : un puzzle. Marc joue seul, sans chrono, avec des armes comptées ; tomber du bureau tue. */
+  /* Campagne solo : un puzzle. Yo joue seul, sans chrono, avec des armes comptées ; tomber du bureau tue. */
   P.puzzle = function () {
     return !!this.niveau;
   };
-  /* Marc joue sans arrêt et les autres ne jouent jamais. */
+  /* Yo joue sans arrêt et les autres ne jouent jamais. */
   P.solo = function () {
     return this.sable() || this.puzzle();
   };
@@ -219,7 +219,7 @@
       t = this,
       n = this.niveau;
     [n.yo].concat(n.ennemis).forEach(function (q, i) {
-      var f = i ? BZ.gensNiveau(e.options.campagne)[i - 1] : BZ.YO;
+      var f = i ? BZ.gensNiveau(e.options.campagne)[i - 1] : BZ.moi();
       t._creerBonhomme(i, f, i, !i);
       var b = t.b(i);
       b.x = q[0];
@@ -231,8 +231,7 @@
         b.munitions[a.id] = i ? 0 : n.armes[a.id] || 0;
       });
       b.arme = Object.keys(n.armes)[0];
-      b.cables = i ? 0 : n.cables || 0;
-      b.drones = i ? 0 : n.drones || 0;
+      if (i) b.cables = b.drones = 0; // Yo garde les câbles et le drone de départ
     });
     e.ordre = [0];
     (n.caisses || []).forEach(function (c) {
@@ -287,7 +286,7 @@
   };
 
   /* ------------------------------------------------ les ordres */
-  /* Marc et l'ordinateur passent tous les deux par ici. Renvoie false si l'ordre est refusé. */
+  /* Yo et l'ordinateur passent tous les deux par ici. Renvoie false si l'ordre est refusé. */
   P.ordonner = function (o) {
     if (this.etat.fini) return false;
     var p = this.etat.pas,
@@ -1220,7 +1219,7 @@
     var e = this.etat,
       v = this.vivants();
     if (this.puzzle()) {
-      // gagné quand tous les autres sont éliminés et que Marc est debout ; perdu quand il n'a plus rien pour y arriver
+      // gagné quand tous les autres sont éliminés et que Yo est debout ; perdu quand il n'a plus rien pour y arriver
       var yo = this.b(0),
         reste = v.length - (yo.mort ? 0 : 1);
       if (!yo.mort && reste && this.armesDispo(yo).length) return false;
@@ -1267,7 +1266,7 @@
   };
 
   /* ------------------------------------------------ classement */
-  /* Les frags d'abord, puis les dégâts infligés, puis le moins de morts, puis le PLUS de dégâts encaissés (choix de Marc). */
+  /* Les frags d'abord, puis les dégâts infligés, puis le moins de morts, puis le PLUS de dégâts encaissés (choix de Yo). */
   P.comparer = function (a, b) {
     return (
       b.stats.frags - a.stats.frags ||

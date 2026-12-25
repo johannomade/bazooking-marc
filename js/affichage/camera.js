@@ -189,7 +189,7 @@
     return q.t === 'apocalypse';
   }
 
-  /* Pendant que Marc appuie ou balaie, l'image ne bouge plus : ce qu'il vise reste sous le curseur. */
+  /* Pendant que Yo appuie ou balaie, l'image ne bouge plus : ce qu'il vise reste sous le curseur. */
   P.figee = function (jeu, souris) {
     var e = jeu.etat,
       a = jeu.actif();

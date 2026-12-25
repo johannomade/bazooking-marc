@@ -61,7 +61,7 @@
   }
   var P = Histoire.prototype;
 
-  /* Sept personnes : Marc, puis ceux de la partie ; à deux ou trois joueurs, des collègues complètent la salle. */
+  /* Sept personnes : Yo, puis ceux de la partie ; à deux ou trois joueurs, des collègues complètent la salle. */
   P._gens = function () {
     var l = this.app.jeu.etat.bonshommes.slice(0, 7),
       noms = l.map(function (b) {
@@ -82,7 +82,7 @@
 
   var CRIE = 0.95, // fin du silence
     IMPR = 1.3, // l'imprimante touche le sol
-    FUSEE = 1.85; // Marc passe à cheval sur la machine à café
+    FUSEE = 1.85; // Yo passe à cheval sur la machine à café
 
   /* Ce qui arrive une seule fois : [seconde, action]. Les bruits et les humeurs. */
   P._actes = function () {
@@ -678,7 +678,7 @@
     c.rect(612, 690, 2000, 32, { f: '#f1e4cf', e: 6, h: 0 });
     c.rect(700, 762, 260, 300, { f: '#a56c48', e: 5, h: 0 });
     c.rect(1000, 762, 260, 300, { f: '#a56c48', e: 5, h: 0 });
-    // Marc et sa tasse vide
+    // Yo et sa tasse vide
     this._un(ctx, c, 0, 430, 800, 5.6, 1);
     tasse(c, 675, 690, 1.35, '#19d3ee');
     if (u > 0.15 && u < CHAUFFE + 0.2) bulle(ctx, c, 455, 470, T.yoAvant, 40, Math.min(1, (u - 0.15) * 8, (CHAUFFE + 0.2 - u) * 8));
@@ -787,7 +787,7 @@
     });
   };
 
-  /* 6. La bagarre générale : roquettes, vols planés, une imprimante, et Marc à cheval sur la machine à café. */
+  /* 6. La bagarre générale : roquettes, vols planés, une imprimante, et Yo à cheval sur la machine à café. */
   P._bagarre = function (ctx, c, l, h, u) {
     var t = this,
       px = c.px;
@@ -839,7 +839,7 @@
         }
         objet(x, y, a, 3.4, BZ.dessins.roquette);
       });
-    // Marc traverse la salle à cheval sur la machine à café
+    // Yo traverse la salle à cheval sur la machine à café
     var f = (u - FUSEE) / 1.15;
     if (f > 0 && f < 1.1) {
       var mx = -260 + f * 2150,

@@ -10,6 +10,7 @@
     var t = this;
     this.app = app;
     this.o = BZ.Sauvegarde.options();
+    BZ.choisirMoi(BZ.Sauvegarde.moi());
     $('logo').innerHTML = 'BAZOOKING'
       .split('')
       .map(function (l, i) {
@@ -46,6 +47,16 @@
     clic('t-reprendre', function () {
       app.reprendre();
     });
+    // le même bouton sur l'accueil, dans la préparation du match et sur le tableau de chasse
+    [['t', 'titre'], ['m', 'menu'], ['c', 'campagne']].forEach(function (q) {
+      clic(q[0] + '-perso', function () {
+        t.avant = q[1];
+        t.montrer('persos');
+      });
+    });
+    clic('p-retour', function () {
+      t.montrer(t.avant || 'titre');
+    });
     clic('m-retour', function () {
       t.montrer('titre');
     });
@@ -68,7 +79,7 @@
   P.montrer = function (nom) {
     var app = this.app;
     app.ecran = nom;
-    ['titre', 'campagne', 'menu', 'fin'].forEach(function (n) {
+    ['titre', 'campagne', 'menu', 'persos', 'fin'].forEach(function (n) {
       $(n).hidden = n !== nom;
     });
     $('hud').hidden = nom !== 'jeu';
@@ -77,9 +88,53 @@
       this.o = BZ.Sauvegarde.options();
       app.demo();
     }
+    this.moi();
+    if (nom === 'persos') this.persos();
     if (nom === 'titre') this.titre();
     if (nom === 'menu') this.menu();
     if (nom === 'campagne') app.campagne.ecran();
+  };
+
+  /* ---------------------------------------------------------------- choix du personnage */
+  /* Les boutons « Ton personnage ». */
+  P.moi = function () {
+    var f = BZ.moi(),
+      graphe = this.o.style === 'graphe';
+    ['t', 'm', 'c'].forEach(function (k) {
+      $(k + '-perso').innerHTML =
+        '<i class="tete" style="background:' + f.couleur + '">' + (graphe ? '' : f.tete) + '</i><span><small>Ton personnage</small><strong>' + f.nom + '</strong></span>';
+    });
+  };
+  P.persos = function () {
+    var t = this,
+      d = $('p-liste'),
+      style = this.o.style;
+    d.innerHTML = '';
+    BZ.personnages().forEach(function (f, i) {
+      var b = document.createElement('button'),
+        v = document.createElement('canvas'),
+        n = document.createElement('strong'),
+        s = document.createElement('small'),
+        mis = f === BZ.moi();
+      b.className = 'perso' + (mis ? ' mis' : '');
+      b.dataset.nom = f.nom;
+      b.setAttribute('aria-pressed', mis ? 'true' : 'false');
+      v.width = 160;
+      v.height = 176;
+      BZ.portrait(v, f, style, i);
+      n.textContent = f.nom;
+      s.textContent = f.surnom;
+      b.appendChild(v);
+      b.appendChild(n);
+      b.appendChild(s);
+      b.addEventListener('click', function () {
+        BZ.Son.clic();
+        BZ.choisirMoi(f.nom);
+        BZ.Sauvegarde.garderMoi(f.nom);
+        t.montrer(t.avant || 'titre');
+      });
+      d.appendChild(b);
+    });
   };
 
   P.titre = function () {

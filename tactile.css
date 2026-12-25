@@ -70,6 +70,8 @@ button { touch-action: manipulation; }
   #niveaux { grid-template-columns: repeat(3, minmax(0, 1fr)); } .niveau span { font-size: 14px; } .niveau canvas { width: 28px; height: 28px; }
 }
 /* tableau de chasse : « Retour » reste toujours visible en bas */
-#c-retour { flex: none; }
-#campagne .pied { position: sticky; bottom: -9px; background: var(--fond2); margin: 0 -13px -9px; padding: 7px 13px; z-index: 2; }
-@media (max-height: 560px) { #campagne .pied { padding: 4px 13px; } #campagne .pied .grand { min-height: 44px; padding-top: 4px; padding-bottom: 4px; } }
+#c-retour, #p-retour { flex: none; }
+#campagne .pied, #persos .pied { position: sticky; bottom: -9px; background: var(--fond2); margin: 0 -13px -9px; padding: 7px 13px; z-index: 2; }
+@media (max-height: 560px) { #campagne .pied, #persos .pied { padding: 4px 13px; } #campagne .pied .grand, #persos .pied .grand { min-height: 44px; padding-top: 4px; padding-bottom: 4px; } }
+#campagne .pied, #persos .pied, #menu .pied { box-shadow: 0 12px 0 var(--fond2); }
+#campagne .panneau, #persos .panneau { scroll-padding-bottom: 72px; }

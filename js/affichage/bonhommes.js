@@ -685,6 +685,21 @@
     } else c.trait(q(3, 0).concat(q(11, z)), { s: '#2b2d3a', e: 3.6, a: 0.3 });
   };
 
+  /* Dessine un personnage debout, seul, dans une petite toile. */
+  BZ.portrait = function (toile, f, style, graine) {
+    var ctx = toile.getContext('2d'),
+      c = new BZ.Crayon(ctx, style),
+      k = toile.height / 88,
+      a = new BZ.Acteur(0),
+      b = {
+        id: 0, nom: f.nom, tete: f.tete, couleur: f.couleur, x: 0, y: 0, vx: 0, vy: 0, dir: 1, etat: 'debout', mort: false, pv: 100, tampons: 0,
+        cibleX: null, saut: 0, tEtat: 0, munitions: {}
+      };
+    a.sentir('regarde', 99);
+    ctx.setTransform(k, 0, 0, k, toile.width / 2, toile.height * 0.93);
+    c.debut(ctx, 1 / k, 5 + graine);
+    a.dessiner(c, b, {});
+  };
   P._tete = function (c, b, j, i) {
     var ctx = c.ctx,
       x = j.tete[0],

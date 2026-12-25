@@ -10,6 +10,7 @@
 
   /* « de {A} » devient « d’Odile », « que {A} » devient « qu’Odile ». */
   function placer(txt, cle, nom) {
+    txt = txt.replace(/\{moi\}/g, BZ.nomMoi());
     if (!nom) return txt;
     if (/^L’/.test(nom)) txt = txt.replace(new RegExp(' de \\{' + cle + '\\}', 'g'), ' de l' + nom.slice(1)); // « Victoire de l’équipe des rouges »
     var voyelle = /^[aeiouyéèêhAEIOUÉÈÊH]/.test(nom) && !/^Y/.test(nom);
@@ -118,6 +119,8 @@
   P.dire = function (moment, A, B, prio) {
     var l = parMoment[moment];
     if (!l) return;
+    if (moment === 'rateYo' && this.j && this.j.b(0).surnom !== 'le Maître du jeu')
+      l = l.filter(function (q) { return q[0] !== 422; }); // ce jeu de mots ne va qu'au Maître du jeu
     if (this.t < this.fin - 1.2 - BZ.NARRATIF.plus && prio <= this.prio) return; // on laisse finir la phrase en cours
     var i = Math.floor(Math.random() * l.length),
       p;
@@ -377,7 +380,7 @@
     else if (q.auto > 0 && !b.mort && q.chute < q.auto) this.dire('autoDegats', n, null, 4);
     else if (q.chute > 9 && q.auto > 0 && !b.mort) this.dire('chute', n, null, 3);
     else if (q.tir && !q.touches.length && arme && arme.type !== 'mine' && arme.type !== 'deplacement')
-      this.dire(b.humain && n === 'Marc' ? 'rateYo' : 'rate', n, null, 3);
+      this.dire(b.humain && b.id === 0 ? 'rateYo' : 'rate', n, null, 3);
   };
   P._meneur = function (j) {
     if (j.etat.options.mode !== 'br') return;

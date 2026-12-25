@@ -152,7 +152,7 @@ body.anime #volet { background: rgba(43, 36, 67, .985); } body.cahier #volet, bo
 /* ---------- campagne solo ---------- */
 .boutons { display: grid; grid-template-columns: repeat(2, minmax(0, 330px)); gap: 12px; align-items: stretch; }
 .boutons button { width: auto; min-width: 0; padding-left: 14px; padding-right: 14px; font-size: 1.22em; }
-#t-campagne, #t-reprendre { grid-column: 1 / 3; } #t-campagne { font-size: 1.45em; }
+#t-reprendre { grid-column: 1 / 3; } #t-campagne { font-size: 1.45em; }
 #campagne { align-items: center; justify-content: center; padding: 10px; background: rgba(34, 26, 62, .45); } body.cahier #campagne, body.graphe #campagne { background: rgba(255, 255, 255, .55); }
 .tete-campagne { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; } #c-compte { color: var(--doux); }
 #niveaux { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; overflow: auto; min-height: 0; padding: 3px; touch-action: pan-y; }
@@ -172,3 +172,12 @@ body.anime #volet { background: rgba(43, 36, 67, .985); } body.cahier #volet, bo
 @media (max-height: 640px), (max-width: 900px) { .boutons { gap: 8px; } .boutons button { font-size: 1.08em; min-height: 54px; } #t-campagne { font-size: 1.25em; } .niveau { min-height: 88px; padding: 6px 8px; } #mission { width: 250px; font-size: 13px; padding: 6px 9px 8px; } #bilan { padding: 12px 14px; } #bilan h2 { font-size: 1.7em; } }
 @media (max-height: 480px) { #t-reprendre { grid-column: auto; } .boutons button { min-height: 44px; } #mission { width: 215px; font-size: 12px; position: relative; z-index: 2; } #n-but:has(~ #n-aide:not([hidden])) { display: none; } .niveau { min-height: 108px; } #niveaux { grid-template-columns: repeat(4, minmax(0, 1fr)); } #r-phrase { margin: 4px 0 9px; } }
 @media (min-width: 1700px) and (min-height: 900px) { .boutons { grid-template-columns: repeat(2, 440px); gap: 16px; } #mission { width: 360px; font-size: 18px; } .niveau { min-height: 150px; } .niveau canvas { width: 48px; height: 48px; } #campagne .panneau { max-width: 1320px; } }
+
+/* ---------- choix du personnage ---------- */
+.perso-b { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 4px 16px; text-align: left; background: var(--fond2); } .perso-b small { display: block; font-size: .78em; line-height: 1.1; color: var(--doux); } .perso-b strong { display: block; line-height: 1.15; } .perso-b .tete { width: 34px; height: 34px; font-size: 23px; } .perso-b:hover { border-color: var(--moi); }
+.boutons .perso-b .tete { width: 42px; height: 42px; font-size: 29px; } .tete-menu { display: flex; align-items: center; justify-content: space-between; gap: 14px; } .tete-campagne { align-items: center; } #c-perso { margin-left: auto; }
+#persos { align-items: center; justify-content: center; padding: 10px; background: rgba(34, 26, 62, .45); } body.cahier #persos, body.graphe #persos { background: rgba(255, 255, 255, .55); }
+#p-liste { display: grid; grid-auto-rows: max-content; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; overflow: auto; min-height: 0; padding: 4px; touch-action: pan-y; }
+.perso { display: flex; flex-direction: column; align-items: center; padding: 6px 4px 8px; background: var(--fond2); } .perso canvas { width: 80px; height: 88px; } .perso strong { font-size: 1.1em; line-height: 1.15; } .perso small { font-size: .76em; color: var(--doux); line-height: 1.1; } .perso:hover { border-color: var(--moi); } .perso.mis { border-color: var(--moi); box-shadow: 0 0 0 3px var(--moi); }
+@media (max-height: 560px), (max-width: 900px) { #p-liste { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 7px; } .perso canvas { width: 62px; height: 68px; } }
+@media (max-height: 560px) { #menu .panneau { overflow: auto; } #menu .panneau > * { flex: none; } #menu .pied { position: sticky; bottom: -9px; padding: 4px 0; background: var(--fond2); } }

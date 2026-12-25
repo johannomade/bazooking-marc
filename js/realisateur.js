@@ -208,7 +208,7 @@
     var a = this.aFilmer;
     this.aFilmer = null;
     if (!a) return;
-    // en accéléré, on garde les replays de Marc et celui de la fin, pas ceux de l'ordinateur
+    // en accéléré, on garde les replays de Yo et celui de la fin, pas ceux de l'ordinateur
     if (document.hidden || (this.vite && !a.apres && !this.jeu.b(a.film.id).humain)) {
       if (a.apres) a.apres();
       return;

@@ -93,6 +93,7 @@
     <p class="accroche">La réunion de 11 h a très mal tourné. Surtout pour Marc.</p>
     <div class="boutons">
       <button id="t-campagne" class="grand"><span>Campagne solo</span><small>15 niveaux, 15 casse-têtes à l’explosif</small></button>
+      <button id="t-perso" class="perso-b"></button>
       <button id="t-jouer" class="grand"><span>Match à mort</span><small>Chacun pour soi, le premier à 10 frags gagne</small></button>
       <button id="t-boss" class="grand"><span>Contre le boss</span><small>La machine à café est en panne : tirez dessus !</small></button>
       <button id="t-equipe" class="grand"><span>Match en équipe</span><small>La première équipe à 10 frags gagne</small></button>
@@ -107,16 +108,25 @@
 <!-- ===== Campagne solo ===== -->
 <section id="campagne" class="ecran" hidden>
   <div class="panneau">
-    <div class="tete-campagne"><h2>Tableau de chasse</h2><p id="c-compte"></p></div>
+    <div class="tete-campagne"><h2>Tableau de chasse</h2><p id="c-compte"></p><button id="c-perso" class="perso-b"></button></div>
     <div id="niveaux"></div>
     <div class="pied"><button id="c-retour" class="grand second">Retour</button><p id="c-regle"><span>★ Moins tu tires, plus tu as d’étoiles. Les essais ratés comptent.</span><span id="c-garde"></span></p></div>
+  </div>
+</section>
+
+<!-- ===== Choix du personnage ===== -->
+<section id="persos" class="ecran" hidden>
+  <div class="panneau">
+    <h2>Choisis ton personnage</h2>
+    <div id="p-liste"></div>
+    <div class="pied"><button id="p-retour" class="grand second">Retour</button></div>
   </div>
 </section>
 
 <!-- ===== Menu ===== -->
 <section id="menu" class="ecran" hidden>
   <div class="panneau">
-    <h2 id="m-titre">Préparer la bagarre</h2>
+    <div class="tete-menu"><h2 id="m-titre">Préparer la bagarre</h2><button id="m-perso" class="perso-b"></button></div>
     <div id="cartes"></div>
     <div id="choix-armes"><span class="etiq">Armes de départ</span><div id="coches"></div></div>
     <div class="pied"><button id="m-retour" class="grand second">Retour</button><p id="m-note"></p><button id="m-go" class="grand">C’est parti !</button></div>

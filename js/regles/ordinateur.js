@@ -1,4 +1,4 @@
-/* L'ordinateur : il réfléchit, puis donne exactement les mêmes ordres que Marc.
+/* L'ordinateur : il réfléchit, puis donne exactement les mêmes ordres que Yo.
    Il a son propre hasard, tiré du numéro de la partie et du tour. */
 (function () {
   'use strict';

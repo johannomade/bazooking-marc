@@ -191,14 +191,14 @@
     else if (e.phase === 'choix') qui = j.b(e.recompense).nom + ' choisit sa récompense';
     else if (e.fini) qui = puzzle ? 'Niveau terminé' : 'Fin de la partie';
     else if (sable) qui = 'Bac à sable';
-    else if (puzzle) qui = 'À toi, Marc';
+    else if (puzzle) qui = 'À toi, ' + BZ.nomMoi();
     else if (b)
       qui = b.humain
         ? attend
           ? 'À toi de jouer !'
-          : o.mode === 'eq' && b.nom !== 'Marc'
+          : o.mode === 'eq' && b.id !== 0
             ? b.nom + ', à toi'
-            : 'À toi, Marc'
+            : 'À toi, ' + b.nom
         : b.nom + ' <small>« ' + b.surnom + ' »</small>';
     this.ecrire(
       'qui',
@@ -467,7 +467,7 @@
     this.ecrire('rang', h);
   };
 
-  /* Marc a abattu le boss : trois gros boutons, un clic suffit. */
+  /* Yo a abattu le boss : trois gros boutons, un clic suffit. */
   P._choix = function (j, oui) {
     this.montrer('choix', !!oui);
     if (oui) this.montrer('phrase', false); // le panneau prend sa place
@@ -604,10 +604,8 @@
         plein = BZ.REGLAGES.drone.secondes,
         bat = Math.ceil((b.carburant || 0) / 60), // ce qui reste dans le drone entamé
         dr = b.drones == null ? opt.drones : b.drones,
-        reserve = bat || dr,
-        solo = opt.campagne ? BZ.niveau(opt.campagne) : null; // en campagne, seuls les outils du niveau s'affichent
-      if (!solo || solo.drones)
-        bouton(
+        reserve = bat || dr;
+      bouton(
         'drone',
         BZ.REGLAGES.drone.nom,
         reserve
@@ -625,8 +623,7 @@
       );
       var cables = b.cables == null ? opt.cables : b.cables,
         lancer = cables !== 0 || !!b.cordee;
-      if (!solo || solo.cables)
-        bouton(
+      bouton(
         'cable',
         BZ.REGLAGES.cable.nom,
         lancer ? 'Pour se balancer. Ne termine pas le tour.' : opt.cables ? 'Tu n’as plus de câble.' : 'Pas de câble dans cette partie.',

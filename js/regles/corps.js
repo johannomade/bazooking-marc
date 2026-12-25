@@ -184,7 +184,7 @@
   };
 
   /* Un saut vers un endroit : on essaie plusieurs élans sur un double du bonhomme, et on garde
-     celui qui arrive le plus près, en évitant de se faire mal (Marc est obéi, l'ordinateur est prudent). Même départ et même ordre : même saut. */
+     celui qui arrive le plus près, en évitant de se faire mal (Yo est obéi, l'ordinateur est prudent). Même départ et même ordre : même saut. */
   P.choisirSaut = function (b, x, y) {
     var s = Object.create(this),
       mieux = null,
