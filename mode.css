@@ -1,0 +1,4 @@
+/* Le bouton mode mobile / mode PC : toujours là, dans les deux modes. */
+#t-mode { position: fixed; top: 10px; right: 10px; z-index: 3; padding: 6px 16px; min-height: 48px; font-weight: bold; }
+#b-feu[hidden], html.pc #b-feu, html.pc #b-plus, html.pc #tourner { display: none !important; }
+@media (max-width: 700px) { html.pc #haut { flex-wrap: wrap; justify-content: flex-end; max-width: 150px; } }

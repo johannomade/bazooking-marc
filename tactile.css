@@ -1,0 +1,75 @@
+/* La version téléphone : par-dessus style.css. */
+html, body { touch-action: pan-x pan-y; overscroll-behavior: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+button { touch-action: manipulation; }
+#b-feu { position: absolute; right: 12px; bottom: 12px; width: 104px; height: 104px; z-index: 4; border-radius: 50%; touch-action: none; overflow: hidden; color: #fff; font-weight: 900; font-size: 20px; letter-spacing: .5px; text-shadow: 0 2px 0 rgba(0, 0, 0, .45); background: linear-gradient(to top, #ffc933 var(--plein, 0%), #e2372f var(--plein, 0%)); border: 4px solid #fff; box-shadow: 0 0 0 3px #221c33, 0 6px 14px rgba(0, 0, 0, .4); }
+#b-feu.tenu { transform: scale(1.08); }
+#hud.avec-volet #b-feu { right: calc(var(--volet) + 18px); }
+#bas { margin-right: 122px; margin-left: 8px; }
+#hud.avec-volet #bas { margin-right: calc(var(--volet) + 130px); }
+#hud #aide { font-size: 13px; padding: 3px 10px; opacity: .94; }
+/* en haut à droite : la vue et « plus », le reste se déplie */
+#haut { flex-wrap: wrap; justify-content: flex-end; max-width: 330px; }
+#haut:not(.ouvert) > .rond:not(#b-vue):not(#b-plus) { display: none; }
+#haut #b-vue { order: 8; } #haut #b-plus { order: 9; font-size: 26px; font-weight: 900; line-height: 1; }
+#haut.ouvert { z-index: 5; }
+#haut .rond { width: 46px; height: 46px; min-width: 46px; min-height: 46px; }
+#hud.avec-volet #haut.ouvert { background: var(--fond); border-radius: 12px; }
+/* les menus défilent au doigt si l'écran est trop petit */
+.panneau { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.panneau > * { flex-shrink: 0; }
+#fin .corps-fin { flex-shrink: 1; min-height: 130px; }
+#menu .pied, #fin .pied { position: sticky; bottom: -9px; background: var(--fond2); margin: 0 -13px -9px; padding: 7px 13px; z-index: 2; }
+#titre { overflow-y: auto; }
+.colonne { justify-content: safe center; padding-top: 8px; padding-bottom: 8px; }
+#passe { font-size: 17px; }
+/* téléphone debout */
+#tourner { display: none; }
+@media (orientation: portrait) and (max-width: 700px) {
+  html:not(.debout-ok) #tourner { display: flex; position: fixed; inset: 0; z-index: 20; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; background: #2b2443; color: #fff; }
+  #tourner i { width: 64px; height: 112px; border: 5px solid #ffc933; border-radius: 14px; animation: tourne 2.6s ease-in-out infinite; }
+  #tourner strong { font-size: 23px; }
+  #hud { grid-template-columns: minmax(0, 1fr) auto; } #rang { grid-area: 2 / 1 / 4 / 2; margin-top: 5px; } #replay { grid-area: 2 / 1 / 4 / 2; } #etat { grid-area: 1 / 1; justify-self: start; } #haut { grid-area: 1 / 2; }
+  #phrase, #hud.avec-volet #phrase { grid-area: 3 / 1 / 4 / 3; margin: 8px 0 0; max-width: 100%; }
+  #bas { grid-area: 4 / 1 / 5 / 3; margin: 0; } #b-feu { bottom: 246px; } #hud.avec-volet #bas { margin: 0; } #hud.avec-volet #b-feu { right: 12px; }
+  #volet { top: auto; left: 5px; width: auto; height: 38%; bottom: 200px; }
+  #actions { flex-wrap: wrap; justify-content: center; }
+  .colonne { width: 100%; padding: 12px 20px; } .reserve { display: none; } #logo { font-size: 8.4vw; } .boutons, .boutons button { width: 100%; }
+  #cartes { grid-template-columns: 1fr 1fr; } .carte .fl { width: 34px; } .val strong { white-space: normal; } #coches { grid-template-columns: repeat(3, 1fr); } .corps-fin { grid-template-columns: 1fr; } #choix-armes-speciales { grid-template-columns: 1fr; }
+}
+@keyframes tourne { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+@media (prefers-reduced-motion: reduce) { #tourner i { animation: none; transform: rotate(-90deg); } }
+/* accueil couché : deux colonnes de boutons, « Reprendre la partie » en premier, tout tient sans défiler */
+@media (orientation: landscape) and (max-height: 560px) {
+  .colonne { width: 100%; padding: 8px 5vw; } .reserve { display: none; }
+  #titre .boutons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(100%, 640px); align-items: stretch; }
+  #titre .boutons button { width: 100%; padding-left: 8px; padding-right: 8px; } #t-reprendre { order: -1; }
+}
+/* beaucoup d'armes (bac à sable) : une seule rangée, qui glisse au doigt */
+@media (orientation: landscape) and (max-height: 560px), (orientation: portrait) and (max-width: 700px) {
+  #bas { min-width: 0; }
+  #armes { flex-wrap: nowrap; justify-content: safe center; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 5px; margin: -5px 0; pointer-events: auto; touch-action: pan-x; }
+  #armes::-webkit-scrollbar { display: none; }
+  #armes .arme { flex: none; min-width: 48px; touch-action: pan-x; }
+}
+/* bac à sable : « Tout remettre à neuf » se range sous les boutons du haut, loin du bonhomme */
+#b-neuf { position: absolute; top: 62px; right: 8px; font-size: 13px; padding: 4px 12px; min-height: 46px; }
+/* debout : les armes sur une rangée qui glisse ; dessous, le conseil à gauche et TIRER à droite, jamais sur le bonhomme */
+@media (orientation: portrait) and (max-width: 700px) {
+  #hud #b-feu { bottom: 10px; } #bas, #hud.avec-volet #bas { min-width: 0; padding-bottom: 118px; }
+  #hud #aide { position: absolute; left: 8px; right: 128px; bottom: 12px; max-width: none; text-align: left; }
+  #b-neuf { top: auto; right: auto; left: 8px; bottom: 192px; } #hud #volet { bottom: 192px; }
+}
+/* campagne : la ligne « sans chrono, sans vent » laisse sa place au conseil, qui ne couvre plus le bureau */
+#hud.puzzle #etat { display: none; }
+@media (orientation: landscape) and (max-height: 560px) {
+  #hud.puzzle #aide { position: absolute; top: 8px; left: 232px; right: 122px; max-width: none; }
+  #hud.puzzle #mission { max-height: calc(100vh - 16px); overflow-y: auto; pointer-events: auto; }
+  #hud.puzzle #n-boutons { margin-top: 6px; }
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  #niveaux { grid-template-columns: repeat(3, minmax(0, 1fr)); } .niveau span { font-size: 14px; } .niveau canvas { width: 28px; height: 28px; }
+}
+/* tableau de chasse : « Retour » reste toujours visible en bas */
+#c-retour { flex: none; }
+#campagne .pied { position: sticky; bottom: -9px; background: var(--fond2); margin: 0 -13px -9px; padding: 7px 13px; z-index: 2; }
+@media (max-height: 560px) { #campagne .pied { padding: 4px 13px; } #campagne .pied .grand { min-height: 44px; padding-top: 4px; padding-bottom: 4px; } }

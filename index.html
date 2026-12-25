@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>BazooKing</title>
+<meta name="description" content="BazooKing, jeu d’artillerie au tour par tour pour téléphone, dans le genre de Worms. Des bonshommes bâtons se battent sur un bureau géant contre l’ordinateur. On touche pour marcher, on glisse pour viser, on maintient TIRER. Un bouton passe du mode mobile au mode PC, à la souris.">
+<link rel="icon" type="image/png" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4a58a6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BazooKing">
+<meta property="og:title" content="BazooKing">
+<meta property="og:description" content="La réunion de 11 h a très mal tourné.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<link id="css-mobile" rel="stylesheet" href="tactile.css">
+<link rel="stylesheet" href="mode.css">
+<link rel="stylesheet" href="installer.css">
+<link rel="stylesheet" href="marc.css">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body class="anime">
+<canvas id="scene"></canvas>
+
+<!-- ===== Pendant la partie ===== -->
+<div id="hud" hidden>
+  <div id="rang" class="bloc"></div>
+  <div id="replay" hidden>REPLAY</div>
+  <div id="mission" class="bloc" hidden>
+    <div id="n-titre"></div><p id="n-but"></p><p id="n-reste"></p><p id="n-tirs"></p><p id="n-aide" hidden></p>
+    <div id="n-boutons"><button id="n-recommencer">↺ Recommencer</button><button id="n-indice">Indice</button><button id="n-solution">Solution</button></div>
+  </div>
+  <div id="etat" class="bloc">
+    <div id="qui"></div>
+    <div id="vie-boss" hidden><span>☕ Le boss</span><i><b id="vb-plein"></b></i><span id="vb-pv"></span></div>
+    <div id="infos"><span id="chrono"></span><span id="vent"><i id="fleche"></i><span id="force"></span></span><span id="table"></span></div>
+  </div>
+  <div id="haut">
+    <button id="b-vue" class="rond" title="Voir toute la table"></button>
+    <button id="b-cafe" class="rond" title="Déclencher la mort subite"></button>
+    <div id="confirme" class="bloc" hidden>Reclique pour lancer la mort subite</div>
+    <button id="b-boss" class="rond" title="Maître du jeu : faire venir le boss tout de suite"></button>
+    <button id="b-rythme" class="rond"></button>
+    <button id="b-style" class="rond" title="Changer le style du dessin"></button>
+    <button id="b-musique" class="rond" title="Musique"></button>
+    <button id="b-son" class="rond" title="Tous les sons"></button>
+    <button id="b-mode" class="rond"></button>
+    <button id="b-plein" class="rond" title="Plein écran"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7"/></svg></button>
+    <button id="b-plus" class="rond" title="Plus de boutons">⋯</button>
+    <button id="b-menu" class="rond" title="Quitter vers le titre (la partie est gardée)"></button>
+  </div>
+  <div id="phrase" class="bloc" hidden></div>
+  <aside id="volet" class="bloc" hidden><header><div id="v-titre"></div><button id="v-plier" title="Replier le volet">›</button></header><ol id="v-liste"></ol></aside>
+  <button id="v-ouvrir" title="Ouvrir le volet des commentaires" hidden>‹ Commentaires</button>
+  <button id="b-feu" hidden>TIRER</button>
+  <div id="bas">
+    <div id="annonce" class="bloc" hidden></div>
+    <div id="aide"></div>
+    <div id="actions">
+      <button id="b-jouer" class="grand">Jouer mon tour</button>
+      <button id="b-revoir" class="grand second">↺ Revoir</button>
+      <button id="b-vite" class="grand second">Accélérer</button>
+      <button id="b-neuf" class="grand second" title="Bac à sable : décor réparé, tout le monde en pleine forme">Tout remettre à neuf</button>
+      <button id="b-stop" class="grand second">Arrêter de revoir</button>
+    </div>
+    <div id="armes"></div>
+  </div>
+</div>
+<!-- La récompense de celui qui a abattu le boss -->
+<div id="choix" hidden>
+  <strong>Tu as réparé la machine à café : elle est neuve !</strong><span>Choisis ta récompense. Tu la gardes jusqu’à ce que tu t’en serves.</span>
+  <div id="choix-armes-speciales"></div>
+</div>
+<!-- Campagne solo : niveau réussi ou raté -->
+<div id="bilan" hidden>
+  <h2 id="r-titre"></h2><div id="r-etoiles"></div><p id="r-phrase"></p><p id="r-conseil"></p>
+  <div id="r-boutons"><button id="r-suivant" class="grand">Niveau suivant</button><button id="r-recommencer" class="grand">Recommencer</button><button id="r-indice" class="grand second">Indice</button><button id="r-solution" class="grand second">Voir la solution</button><button id="r-niveaux" class="grand second">Tous les niveaux</button></div>
+</div>
+<div id="tourner"><i></i><strong>Tourne ton téléphone sur le côté</strong><small>S’il ne tourne pas, ouvre le centre de contrôle et enlève le cadenas de rotation.</small><button id="tourner-plein" class="grand">Plein écran couché</button><button id="tourner-non" class="grand second">Jouer debout quand même</button></div>
+<div id="passe" hidden>Clique pour passer</div>
+
+<!-- ===== Écran titre =====
+     La colonne de droite (.reserve) est laissée vide exprès : c'est là que viendront
+     la création de parties en ligne et les invitations. -->
+<section id="titre" class="ecran">
+  <button id="t-mode"></button>
+  <button id="t-installer" hidden>Installer le jeu</button>
+  <div class="colonne">
+    <h1 id="logo" aria-label="BazooKing"></h1>
+    <p class="accroche">La réunion de 11 h a très mal tourné. Surtout pour Marc.</p>
+    <div class="boutons">
+      <button id="t-campagne" class="grand"><span>Campagne solo</span><small>15 niveaux, 15 casse-têtes à l’explosif</small></button>
+      <button id="t-jouer" class="grand"><span>Match à mort</span><small>Chacun pour soi, le premier à 10 frags gagne</small></button>
+      <button id="t-boss" class="grand"><span>Contre le boss</span><small>La machine à café est en panne : tirez dessus !</small></button>
+      <button id="t-equipe" class="grand"><span>Match en équipe</span><small>La première équipe à 10 frags gagne</small></button>
+      <button id="t-debout" class="grand"><span>Dernière équipe debout</span><small>En équipe, et personne ne réapparaît</small></button>
+      <button id="t-sable" class="grand"><span>Bac à sable</span><small>Toutes les armes à l’infini, et c’est toujours ton tour</small></button>
+      <button id="t-reprendre" class="grand second" hidden><span>Reprendre la partie</span><small id="t-detail"></small></button>
+    </div>
+  </div>
+  <div class="reserve"></div>
+</section>
+
+<!-- ===== Campagne solo ===== -->
+<section id="campagne" class="ecran" hidden>
+  <div class="panneau">
+    <div class="tete-campagne"><h2>Tableau de chasse</h2><p id="c-compte"></p></div>
+    <div id="niveaux"></div>
+    <div class="pied"><button id="c-retour" class="grand second">Retour</button><p id="c-regle"><span>★ Moins tu tires, plus tu as d’étoiles. Les essais ratés comptent.</span><span id="c-garde"></span></p></div>
+  </div>
+</section>
+
+<!-- ===== Menu ===== -->
+<section id="menu" class="ecran" hidden>
+  <div class="panneau">
+    <h2 id="m-titre">Préparer la bagarre</h2>
+    <div id="cartes"></div>
+    <div id="choix-armes"><span class="etiq">Armes de départ</span><div id="coches"></div></div>
+    <div class="pied"><button id="m-retour" class="grand second">Retour</button><p id="m-note"></p><button id="m-go" class="grand">C’est parti !</button></div>
+  </div>
+</section>
+
+<!-- ===== Fin ===== -->
+<section id="fin" class="ecran" hidden>
+  <div class="panneau">
+    <div id="f-journal" hidden></div>
+    <div class="tete-fin"><h2 id="f-titre"></h2><p id="f-phrase"></p></div>
+    <div class="corps-fin">
+      <div id="f-table"></div>
+      <div id="f-prix"></div>
+    </div>
+    <div class="pied"><button id="f-titre-b" class="grand second">Écran titre</button><button id="f-menu" class="grand second">Changer les réglages</button><button id="f-rejouer" class="grand">Rejouer</button></div>
+  </div>
+</section>
+
+<script src="js/donnees/armes.js"></script>
+<script src="js/donnees/options.js"></script>
+<script src="js/donnees/noms.js"></script>
+<script src="js/donnees/carte.js"></script>
+<script src="js/donnees/campagne.js"></script>
+<script src="js/donnees/solutions.js"></script>
+<script src="js/donnees/phrases.js"></script>
+<script src="js/donnees/narratif.js"></script>
+<script src="js/donnees/sauvegarde.js"></script>
+<script src="js/regles/hasard.js"></script>
+<script src="js/regles/formes.js"></script>
+<script src="js/regles/terrain.js"></script>
+<script src="js/regles/moteur.js"></script>
+<script src="js/regles/corps.js"></script>
+<script src="js/regles/projectiles.js"></script>
+<script src="js/regles/boss.js"></script>
+<script src="js/regles/ordinateur.js"></script>
+<script src="js/affichage/crayon.js"></script>
+<script src="js/affichage/dessins.js"></script>
+<script src="js/affichage/boss.js"></script>
+<script src="js/affichage/fond.js"></script>
+<script src="js/affichage/decor.js"></script>
+<script src="js/affichage/pantin.js"></script>
+<script src="js/affichage/bonhommes.js"></script>
+<script src="js/affichage/effets.js"></script>
+<script src="js/affichage/objets.js"></script>
+<script src="js/affichage/camera.js"></script>
+<script src="js/affichage/rendu.js"></script>
+<script src="js/son.js"></script>
+<script src="js/commentateur.js"></script>
+<script src="js/interface.js"></script>
+<script src="js/ecrans.js"></script>
+<script src="js/souris.js"></script>
+<script src="js/cinema.js"></script>
+<script src="js/histoire.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/campagne.js"></script>
+<script src="js/principal.js"></script>
+<script src="js/realisateur.js"></script>
+<script src="mots.js"></script>
+<script src="tactile.js"></script>
+<div id="aide-installer" hidden><strong>Pour installer BazooKing</strong><ol><li>Ouvre cette page dans Safari.</li><li>Touche Partager (le carré avec une flèche). Si tu ne le vois pas, touche d’abord « ⋯ ».</li><li>Touche « Sur l’écran d’accueil », puis « Ajouter ».</li><li>Joue avec la nouvelle icône : le jeu marche même sans Internet.</li></ol><button class="grand">J’ai compris</button></div>
+<script src="installer.js"></script>
+<script src="marc.js"></script>
+</body>
+</html>
