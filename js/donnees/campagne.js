@@ -249,7 +249,7 @@
   BZ.TIRS = [1, 1, 1, 1, 2, 1, 2, 2, 1, 2, 2, 1, 1, 1, 3];
   /* Étoiles : trois au plus juste, deux jusqu'au triple de tirs, une au-delà. */
   BZ.etoiles = function (n, tirs) {
-    return tirs <= BZ.TIRS[n - 1] ? 3 : tirs <= BZ.TIRS[n - 1] * 3 ? 2 : 1;
+    return tirs <= BZ.tirsMini(n) ? 3 : tirs <= BZ.tirsMini(n) * 3 ? 2 : 1;
   };
   BZ.BRAVOS = [
     'Ton intégration dans l’équipe se passe très bien.', 'Congés refusés, chute acceptée.', 'La patate a fait le tour du service.',
@@ -260,9 +260,9 @@
   ];
   BZ.RATES = { mort: 'Tu es tombé au combat. Le règlement précise que ça ne compte pas comme une pause.' };
 
-  /* La fiche d'un niveau (1 à 15), ou null. */
+  /* La fiche d'un niveau, ou null : 1 à 15 pour le tuto, 101 à 115 pour la campagne solo (js/donnees/puzzles.js). */
   BZ.niveau = function (n) {
-    return (typeof n === 'number' && BZ.NIVEAUX[n - 1]) || null;
+    return (typeof n === 'number' && (n > 100 ? BZ.PUZZLES[n - 101] : BZ.NIVEAUX[n - 1])) || null;
   };
   /* Les réglages d'un niveau ne dépendent pas de ceux de Yo : le même coup donne toujours le même résultat. */
   BZ.optionsCampagne = function (n, style) {
@@ -280,7 +280,7 @@
     return (tires[n] && tires[n][i]) || BZ.autres()[(n * 3 + i + 1) % 16];
   }
   BZ.gensNiveau = function (n) {
-    return BZ.NIVEAUX[n - 1].ennemis.map(function (_, i) {
+    return BZ.niveau(n).ennemis.map(function (_, i) {
       return collegue(n, i);
     });
   };
@@ -297,10 +297,17 @@
       return collegue(n, 'ABCDE'.indexOf(l)).nom;
     });
   };
+  BZ.solution = function (n) {
+    return (n > 100 ? BZ.SOLUTIONS_PUZZLES[n - 101] : BZ.SOLUTIONS[n - 1]) || [];
+  };
+  /* Le plus petit nombre de tirs connu. */
+  BZ.tirsMini = function (n) {
+    return n > 100 ? BZ.PUZZLES[n - 101].tirs : BZ.TIRS[n - 1];
+  };
   /* Rejoue la solution d'un niveau : true si elle gagne encore. */
   BZ.verifierNiveau = function (n) {
     var j = BZ.creerNiveau(n),
-      s = BZ.SOLUTIONS[n - 1] || [],
+      s = BZ.solution(n),
       i = 0,
       garde = 0;
     while (!j.etat.fini && garde++ < 9000) {
@@ -310,9 +317,10 @@
     }
     return !!j.etat.fini && j.etat.fini.gagnant === 0;
   };
-  BZ.verifierCampagne = function () {
-    return BZ.NIVEAUX.map(function (_, i) {
-      return BZ.verifierNiveau(i + 1);
+  /* Le tuto, ou la campagne solo avec BZ.verifierCampagne(true). */
+  BZ.verifierCampagne = function (solo) {
+    return (solo ? BZ.PUZZLES : BZ.NIVEAUX).map(function (_, i) {
+      return BZ.verifierNiveau(i + (solo ? 101 : 1));
     });
   };
 })();

@@ -75,3 +75,13 @@ button { touch-action: manipulation; }
 @media (max-height: 560px) { #campagne .pied, #persos .pied { padding: 4px 13px; } #campagne .pied .grand, #persos .pied .grand { min-height: 44px; padding-top: 4px; padding-bottom: 4px; } }
 #campagne .pied, #persos .pied, #menu .pied { box-shadow: 0 12px 0 var(--fond2); }
 #campagne .panneau, #persos .panneau { scroll-padding-bottom: 72px; }
+/* atelier : seul le choix défile ; pendant la saisie, le titre laisse sa place au champ */
+#atelier .a-corps { flex-shrink: 1; } #atelier .pied { flex-wrap: wrap; row-gap: 6px; } #atelier .pied p:empty { min-height: 0; }
+#atelier.saisie #a-titre { display: none; }
+@media (orientation: portrait) and (max-width: 700px) {
+  .a-corps { flex-direction: column; gap: 8px; } #atelier #a-modele { width: 100%; } #a-surnom { min-height: 1.3em; }
+  .a-ligne { flex-wrap: wrap; } #a-champ { flex: 1 1 100%; } .a-ligne button { flex: 1; }
+  #atelier.saisie #a-modele { display: none; }
+}
+@media (max-height: 560px) { #atelier .panneau { padding-top: 8px; } #atelier .panneau h2 { font-size: 1.15em; } #atelier .pied .grand { min-height: 44px; padding-top: 4px; padding-bottom: 4px; } }
+@media (orientation: portrait) and (max-width: 700px) { #atelier .pied p { order: -1; flex: 1 0 100%; } #atelier .pied p:empty { display: none; } }

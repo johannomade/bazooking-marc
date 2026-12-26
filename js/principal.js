@@ -212,24 +212,24 @@
     BZ.Son.tension(0);
     BZ.Son.musique(true);
   };
-  P.commencer = function (options, graine, boss) {
+  P.commencer = function (options, graine) {
     var j = BZ.Jeu.creer(options, graine == null ? Math.floor(Math.random() * 2e9) : graine, { derniers: BZ.Sauvegarde.derniers() });
     BZ.Sauvegarde.garderDerniers(j.etat.bonshommes.slice(1));
     this.debut = BZ.horloge.maintenant();
     this.base = null;
     this.memoire = null;
     this._ouvrir(j);
-    this.bossApres = !!boss; // il arrive dès que l'intro est finie
+    this.bossApres = !!j.etat.options.contreBoss; // il arrive dès que l'intro est finie
     document.getElementById('passe').hidden = false;
     // réglage « Intro » : oui, la grande cinématique ; non, la partie commence tout de suite
     var intro = j.etat.options.intro;
     this.cine = intro ? new BZ.Histoire(this) : new BZ.Intro(this);
     if (!intro) this.cine.passer();
   };
-  /* Le bouton de l'accueil : un match à mort où la machine à café est là dès le premier tour. */
+  /* Le bouton de l'accueil : un match à mort où la machine à café est là dès le premier tour. Celui qui l'abat gagne. */
   P.contreLeBoss = function () {
-    var o = Object.assign({}, BZ.Sauvegarde.options(), { mode: 'br', boss: true });
-    this.commencer(o, null, true);
+    var o = Object.assign({}, BZ.Sauvegarde.options(), { mode: 'br', boss: true, contreBoss: true, mortSubite: 'jamais' });
+    this.commencer(o);
   };
   /* L'autre bouton de l'accueil : s'entraîner avec toutes les armes. Rien n'est sauvegardé, la partie gardée reste intacte. */
   P.bacASable = function () {

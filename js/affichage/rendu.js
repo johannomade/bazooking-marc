@@ -213,10 +213,8 @@
         f.texte(v.x, v.y - 50, 'Tiens, cadeau !', '#7dff8a', 20, 1.1);
         break;
       case 'coup':
-        if (v.n % 7 === 0) {
-          a = BZ.armeParId(v.arme);
-          if (a.reclame) f.texte(j.b(v.id).x, j.b(v.id).y - 118, a.reclame[(v.pas + v.n) % a.reclame.length], '#ffd23f', 22, 1.5);
-        }
+        a = BZ.armeParId(v.arme);
+        if (a.reclame && !v.n) f.texte(j.b(v.id).x, j.b(v.id).y - 118, a.reclame[v.tir % a.reclame.length], '#ffd23f', 26, 2.6);
         ac.recul = 0.7;
         f.etincelles(v.x, v.y, 3);
         break;
@@ -227,7 +225,8 @@
           v.r,
           v.creux,
           this.decor.couleurIci(v.x, v.y),
-          v.x < 540 || /marcheur|frappe|apocalypse/.test(a.type) || a.eclats
+          v.x < 540 || /marcheur|frappe|apocalypse/.test(a.type) || a.eclats,
+          a.traverse // la classe mobile : on doit la voir tomber
         );
         if (a.type === 'marcheur')
           for (i = 0; i < 34; i++) {

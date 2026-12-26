@@ -8,7 +8,7 @@
     (parMoment[p[1]] = parMoment[p[1]] || []).push(p);
   });
 
-  /* « de {A} » devient « d’Odile », « que {A} » devient « qu’Odile ». */
+  /* « de {A} » devient « d’Émilie », « que {A} » devient « qu’Émilie ». */
   function placer(txt, cle, nom) {
     txt = txt.replace(/\{moi\}/g, BZ.nomMoi());
     if (!nom) return txt;
@@ -49,8 +49,8 @@
   function pastille(nom, couleur) {
     return '<b class="qui" style="background:' + couleur + '">' + nom + '</b>';
   }
-  function points(n) {
-    return '<strong>' + n + (n > 1 ? ' points' : ' point') + '</strong>';
+  function points(n, mot) {
+    return '<strong>' + n + ' ' + (mot || 'point') + (n > 1 ? 's' : '') + '</strong>';
   }
   /* Une vraie phrase : « Jocelyn a bazooké Joe pour 100 points », « Titi a lancé une patate chaude à Marc, qui prend 200 points ».
      vers = liste de { qui: pastille, n: dégâts } ; auto = dégâts que le tireur s'est faits. fini = tout est retombé. */
@@ -65,21 +65,21 @@
     }
     if (vers.length === 1) {
       t += p[0] + ' ' + vers[0].qui;
-      if (vers[0].n) t += (p[1] === 'pour' ? ' pour ' : ', qui prend ') + points(vers[0].n);
+      if (vers[0].n) t += (p[1] === 'pour' ? ' pour ' : ', qui prend ') + points(vers[0].n, p[2]);
     } else if (vers.length)
       t +=
         p[0] +
         ' ' +
         vers
           .map(function (q) {
-            return q.qui + (q.n ? ' (' + points(q.n) + ')' : '');
+            return q.qui + (q.n ? ' (' + points(q.n, p[2]) + ')' : '');
           })
           .join(', ') +
         (reste ? ' et ' + reste + (reste > 1 ? ' autres' : ' autre') : '');
     else if (arme && arme.type === 'mine') t += 'a posé' + nom;
-    else if (auto) return '<div class="duel">' + t + 's’est infligé ' + points(auto) + ' avec' + nom + '</div>';
+    else if (auto) return '<div class="duel">' + t + 's’est infligé ' + points(auto, p[2]) + ' avec' + nom + '</div>';
     else t += fini ? 'n’a touché personne avec' + nom : 'sort' + nom;
-    if (auto) t += ' et s’est infligé ' + points(auto);
+    if (auto) t += ' et s’est infligé ' + points(auto, p[2]);
     return '<div class="duel">' + t + '</div>';
   }
   function machine() {
@@ -119,8 +119,8 @@
   P.dire = function (moment, A, B, prio) {
     var l = parMoment[moment];
     if (!l) return;
-    if (moment === 'rateYo' && this.j && this.j.b(0).surnom !== 'le Maître du jeu')
-      l = l.filter(function (q) { return q[0] !== 422; }); // ce jeu de mots ne va qu'au Maître du jeu
+    if (moment === 'rateYo' && this.j && this.j.b(0).surnom !== 'Champion d’absentéisme')
+      l = l.filter(function (q) { return q[0] !== 422; }); // ce jeu de mots ne va qu'au champion d'absentéisme
     if (this.t < this.fin - 1.2 - BZ.NARRATIF.plus && prio <= this.prio) return; // on laisse finir la phrase en cours
     var i = Math.floor(Math.random() * l.length),
       p;

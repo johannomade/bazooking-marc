@@ -1,7 +1,7 @@
 /* La version en ligne : mode mobile (au doigt) ou mode PC (à la souris), au choix avec un bouton.
    En mode PC, tout ce fichier s'efface. En mode mobile : les gestes du doigt, le bouton TIRER, l'écran couché.
    Ce fichier s'ajoute par-dessus le jeu du PC, sans rien changer à ses règles.
-   Toucher = marcher. Toucher deux fois = sauter. Glisser = viser. Bouton TIRER maintenu = charger. Deux doigts = zoom. */
+   Toucher = marcher. Toucher deux fois = sauter. Glisser = viser. Bouton TIRER maintenu = charger. Deux doigts = bouger la vue, et zoomer en les écartant. */
 (function () {
   'use strict';
   var BZ = window.BZ;
@@ -70,14 +70,14 @@
     poser('pointerup', function (e) {
       delete t.doigts[e.pointerId];
       if (t.pince) {
-        if (!Object.keys(t.doigts).length) t.pince = 0;
+        t._finPince();
         return;
       }
       t._lever(e);
     });
     poser('pointercancel', function (e) {
       delete t.doigts[e.pointerId];
-      if (!Object.keys(t.doigts).length) t.pince = 0;
+      t._finPince();
       t._oublier();
     });
     poser('pointerleave', function () {});
@@ -101,9 +101,10 @@
     this.y = e.clientY;
     this.doigt = null;
     if (!j) {
-      if (J) this.enfoncer(0); // « à toi de jouer » : toucher l'écran prend le tour
+      if (J) this.doigt = { id: e.pointerId, genre: 'prendre' }; // « à toi de jouer » : le doigt qui se lève prend le tour
       return;
     }
+    this.avantVisee = this.visee;
     var b = j.actif(),
       d = (this.doigt = { id: e.pointerId, sx: this.x, sy: this.y, t: performance.now(), vise: false, fini: false, genre: 'toucher' });
     if (this.jet) {
@@ -137,7 +138,9 @@
     if (!d || d.id !== e.pointerId) return;
     this.x = e.clientX;
     this.y = e.clientY;
-    if (d.genre === 'drone') this.relacher('doigt');
+    if (d.genre === 'prendre') {
+      if (!j) this.enfoncer(0);
+    } else if (d.genre === 'drone') this.relacher('doigt');
     else if (j && !d.fini) {
       var b = j.actif(),
         bref = performance.now() - d.t < 300 && Math.hypot(this.x - d.sx, this.y - d.sy) < 24,
@@ -164,21 +167,42 @@
     this.doigt = null;
     this.dedans = false;
   };
+  /* Deux doigts : le décor suit les doigts, et grandit quand ils s'écartent. */
   P._pincer = function (debut) {
     var t = this,
+      cam = this.app.rendu.cam,
       p = Object.keys(this.doigts).map(function (k) {
         return t.doigts[k];
       });
     if (p.length < 2) return;
-    var d = Math.max(20, Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y));
+    var d = Math.max(20, Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y)),
+      mx = (p[0].x + p[1].x) / 2,
+      my = (p[0].y + p[1].y) / 2,
+      q = this.pince;
     if (debut) {
+      if (this.doigt && this.doigt.genre === 'toucher') this.visee = this.avantVisee; // le premier doigt n'a pas visé
       this._oublier();
-      this.pince = d;
+      this.pince = { d: d, z: cam.z, m: cam.versMonde(mx, my), zoom: false };
       return;
     }
-    if (d > this.pince * 1.3 || d < this.pince / 1.3) {
-      if (this.app.ecran === 'jeu' && this.app.jeu && !this.app.cine) this.app.rendu.cam.roulette(d > this.pince ? 1 : -1);
-      this.pince = d;
+    if (this.app.ecran !== 'jeu' || !this.app.jeu || this.app.cine || this.app.revue) return;
+    if (!q.zoom && (d > q.d * 1.12 || d < q.d / 1.12)) {
+      q.zoom = true; // en dessous, les doigts ne font que glisser : l'image ne tremble pas
+      q.d = d;
+    }
+    cam.tenir(this.app.jeu, q.m, mx, my, q.zoom ? (q.z * d) / q.d : q.z);
+  };
+  P._finPince = function () {
+    var q = this.pince,
+      cam = this.app.rendu.cam;
+    if (!q || Object.keys(this.doigts).length) return;
+    this.pince = 0;
+    if (!cam.libre) return;
+    cam.libre.tenu = false;
+    if (q.zoom) {
+      // quand la vue reviendra d'elle-même, ce sera avec le zoom le plus proche de celui choisi
+      cam.table = cam.z < Math.sqrt(cam.zoomTable() * cam.zoomProche() * 0.8);
+      cam.pres = !cam.table && cam.z > cam.zoomProche() * 1.25;
     }
   };
 
@@ -213,6 +237,7 @@
     this.doigt = null;
     this.doigts = {};
     this.pince = 0;
+    this.app.rendu.cam.libre = null;
     if (this.tactile) this.dedans = false;
   };
   P.avancer = function (dt) {
@@ -293,6 +318,59 @@
     return q;
   };
 
+  /* La vue tenue à deux doigts : elle reste où on l'a mise, jusqu'au tir, au tour suivant,
+     ou jusqu'à ce que celui qui joue se déplace hors de l'image. */
+  var vieuxAvancer = K.avancer,
+    vieuxSauter = K.sauter,
+    vieilleRoulette = K.roulette;
+  function moment(jeu) {
+    var b = jeu.actif();
+    return jeu.etat.phase + '/' + (b ? b.id : '');
+  }
+  K.tenir = function (jeu, m, sx, sy, z) {
+    var v = this.vue,
+      b = jeu.actif();
+    this.z = Math.max(Math.min(this.z, this.zoomTable() * 0.85), Math.min(this.zoomProche() * 1.9, z));
+    this.x = m.x - (sx - this.l / 2) / this.z;
+    this.y = m.y - (sy - this.h / 2) / this.z;
+    if (v) {
+      this.x = Math.max(v[0], Math.min(v[2], this.x)); // en campagne, on ne se perd pas hors de la carte
+      this.y = Math.max(v[1], Math.min(v[3], this.y));
+    }
+    this._borner();
+    this.garde = null;
+    this.libre = { x: this.x, y: this.y, z: this.z, tenu: true, moment: moment(jeu), bx: b ? b.x : 0, by: b ? b.y : 0 };
+  };
+  K.avancer = function (jeu, dt, souris) {
+    var q = this.libre,
+      b = jeu.actif(),
+      e;
+    if (q && !this.cine && !q.tenu) {
+      e = b && this.versEcran(b.x, b.y - 30);
+      if (
+        q.moment !== moment(jeu) ||
+        (b && Math.abs(b.x - q.bx) + Math.abs(b.y - q.by) > 12 && (e.x < 40 || e.x > this.l - 40 || e.y < 40 || e.y > this.h - 40))
+      )
+        q = null;
+    }
+    if (!q || this.cine) {
+      this.libre = null;
+      return vieuxAvancer.call(this, jeu, dt, souris);
+    }
+    if (this.boum && (this.boum.t -= dt) <= 0) this.boum = null;
+    this.x = q.x;
+    this.y = q.y;
+    this.z = q.z;
+  };
+  K.sauter = function (jeu) {
+    this.libre = null;
+    vieuxSauter.call(this, jeu);
+  };
+  K.roulette = function (sens) {
+    this.libre = null;
+    vieilleRoulette.call(this, sens);
+  };
+
   /* Les conseils parlent de doigt ou de souris selon le mode. */
   var vieuxEcrire = I.ecrire,
     F = BZ.Effets.prototype,
@@ -317,6 +395,7 @@
     vieuxOuvrir = A._ouvrir,
     vieuxAccepter = A.accepter;
   A._ouvrir = function (jeu) {
+    this.rendu.cam.libre = null;
     vieuxOuvrir.call(this, jeu);
     $('haut').classList.remove('ouvert');
     if (!mobile) return;
@@ -425,11 +504,31 @@
     });
     // sur un téléphone, le son n'a le droit de démarrer qu'au moment où le doigt se lève
     window.addEventListener('pointerup', BZ.Son.demarrer, true);
+    $('b-vue').addEventListener('click', function () {
+      BZ.app.rendu.cam.libre = null;
+    });
     $('b-plus').addEventListener('click', function () {
       $('haut').classList.toggle('ouvert');
     });
     ['m-go', 't-campagne', 'r-suivant', 't-boss', 't-reprendre', 'f-rejouer', 'b-plein', 'tourner-plein'].forEach(function (id) {
       $(id).addEventListener('click', pleinEcran);
+    });
+    // atelier : pendant la saisie, le champ remonte tout en haut, au-dessus du clavier du téléphone
+    var champ = $('a-champ'),
+      fin = 0;
+    champ.enterKeyHint = 'done';
+    champ.addEventListener('focus', function () {
+      clearTimeout(fin);
+      $('atelier').classList.add('saisie');
+      $('a-texte').scrollTop = 0;
+    });
+    champ.addEventListener('blur', function () {
+      fin = setTimeout(function () {
+        $('atelier').classList.remove('saisie'); // un peu après : le bouton touché ne bouge pas sous le doigt
+      }, 300);
+    });
+    champ.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') champ.blur();
     });
     $('tourner-non').addEventListener('click', function () {
       document.documentElement.classList.add('debout-ok');
@@ -459,6 +558,7 @@
     s.tactile = mobile;
     s.dedans = false;
     s.visee = s.vise = null;
+    app.rendu.cam.libre = null;
     try {
       localStorage.setItem(CLE, mobile ? 'mobile' : 'pc');
     } catch (x) {

@@ -37,10 +37,12 @@
       var o = {};
       this.liste.forEach(function (r) { o[r.cle] = r.depart; });
       o.armes = {};
-      this.armesDepart().forEach(function (a) { o.armes[a.id] = true; });
+      this.armesChoix().forEach(function (a) { o.armes[a.id] = !a.bonus; });
       return o;
     },
 
+    /* Toutes celles qu'on peut cocher pour le départ : les armes de départ le sont d'office, les bonus et les spéciales non. */
+    armesChoix: function () { return BZ.ARMES.filter(function (a) { return !a.interne; }); },
     armesDepart: function () { return BZ.ARMES.filter(function (a) { return !a.bonus; }); },
 
     /* Répare une fiche venue d'une ancienne sauvegarde ou d'un fichier d'armes modifié. */
@@ -52,12 +54,14 @@
         r[x.cle] = ok ? o[x.cle] : d[x.cle];
       });
       if (BZ.niveau && BZ.niveau(o.campagne)) r.campagne = o.campagne; // le numéro du niveau de la campagne solo
+      if (o.contreBoss) r.contreBoss = true; // « Contre le boss » : celui qui abat la machine à café gagne la partie
       if (o.sable) r.sable = true; // le bac à sable de la page d'accueil
       r.parEquipe = Math.min(r.parEquipe, Math.floor(24 / r.equipes));
       r.armes = {};
       var n = 0;
-      this.armesDepart().forEach(function (a) {
-        r.armes[a.id] = !(o.armes && o.armes[a.id] === false);
+      this.armesChoix().forEach(function (a) {
+        var v = o.armes && o.armes[a.id];
+        r.armes[a.id] = a.bonus ? v === true : v !== false;
         if (r.armes[a.id]) n++;
       });
       if (!n) this.armesDepart().forEach(function (a) { r.armes[a.id] = true; });

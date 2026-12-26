@@ -18,7 +18,8 @@
     x.textAlign = 'center';
     x.textBaseline = 'middle';
     x.fillStyle = '#333';
-    x.fillText(t, n / 2, n / 2 + 6);
+    if (BZ.DESSINEES[t]) BZ.DESSINEES[t](x);
+    else x.fillText(t, n / 2, n / 2 + 6);
     if (style !== 'cahier') return (tetes[cle] = c);
     var d;
     try {
@@ -64,6 +65,12 @@
     return (tetes[cle] = c);
   }
   BZ.tete = tete;
+  /* La même tête dans une page : l'emoji, ou l'image de la tête dessinée. */
+  var images = {};
+  BZ.teteHtml = function (t) {
+    if (!BZ.DESSINEES[t]) return t;
+    return (images[t] = images[t] || '<img alt="" src="' + tete(t, 'anime').toDataURL() + '">');
+  };
   BZ.POLICE_EMOJI = EMOJI;
 
   function ik(ax, ay, bx, by, l1, l2, s) {

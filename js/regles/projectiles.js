@@ -215,13 +215,14 @@
     tirer: function (jeu, b, a) {
       var pas = Math.max(1, Math.round((a.duree * S) / a.nombre));
       jeu.etat.emission = { arme: a.id, n: 0, total: a.nombre, intervalle: pas, attente: 1 };
+      jeu.etat.motsDePasse = (jeu.etat.motsDePasse || 0) + 1; // chaque tir a sa phrase
     },
     emettre: function (jeu, b, a, n) {
       var angle = jeu.angleVise(b) + ((BZ.tirage(jeu.etat) * 2 - 1) * a.dispersion * M.PI) / 180;
       b.dir = M.cos(angle) < 0 ? -1 : 1;
       var q = BZ.bouche(jeu, b, angle);
       creer(jeu, b, a, q.x, q.y, M.cos(angle) * a.vitesse, M.sin(angle) * a.vitesse, { n: n, parcouru: 0 });
-      jeu.dire('coup', { id: b.id, arme: a.id, n: n, x: q.x, y: q.y, angle: angle });
+      jeu.dire('coup', { id: b.id, arme: a.id, n: n, tir: jeu.etat.motsDePasse - 1, x: q.x, y: q.y, angle: angle });
     },
     pas: function (jeu, p, a) {
       avance(p, 4, function (x, y) {

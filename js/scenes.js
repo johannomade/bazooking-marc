@@ -418,7 +418,7 @@
         c.rect(700, 470, 620, 72, { f: '#ffffff', e: 5, h: 0 });
         c.texte(mot.slice(0, n) + (k.u % 0.5 < 0.25 ? '|' : ''), 1010, 508, 40, { f: '#2342b0' });
         k.un(0, 380, 780, 4.9, 1);
-        k.obj('motdepasse', 505, 560 + Math.sin(k.u * 40) * (n && n < 15 ? 8 : 0), 0, 3);
+        k.obj('pistolet', 505, 560 + Math.sin(k.u * 40) * (n && n < 15 ? 8 : 0), 0, 3);
         k.bulle(400, 440, 'Un quoi ?!', 52, 1.9, 3);
         k.bulle(400, 440, 'Tiens, prends ça !', 44, 3.4, 5.3);
       }
@@ -707,7 +707,7 @@
       r = app.rendu;
     this.app = app;
     this.n = n;
-    this.s = SCENES[n - 1];
+    this.s = n > 100 ? BZ.SCENES_PUZZLES[n - 101] : SCENES[n - 1];
     this.t = 0;
     this.fini = false;
     this.muet = true;
@@ -730,6 +730,7 @@
   }
   var P = (Scene.prototype = Object.create(H));
   Scene.liste = SCENES;
+  Scene.decors = { fenetre: fenetre, plante: plante, meuble: meuble, panneau: panneau, casier: casier, vol: vol };
 
   P._actes = function () {
     var t = this,
@@ -853,8 +854,8 @@
         a = Math.min(1, v * 4, (CARTE - v) * 4),
         g = 1 + 0.9 * Math.max(0, 1 - v / 0.18);
       C.bandes(ctx, s, l, h, lisse((CARTE - v) / 0.4));
-      C.titre(ctx, s, 'Niveau ' + n, l / 2, h * 0.2, Math.max(20, h * 0.06), Math.max(0, a), null, l * 0.9);
-      C.titre(ctx, s, BZ.NIVEAUX[n - 1].nom, l / 2, h * 0.31, Math.min(l * 0.075, h * 0.13) * g, Math.max(0, a), C.or(s), l * 0.92);
+      C.titre(ctx, s, 'Niveau ' + (n > 100 ? n - 100 : n), l / 2, h * 0.2, Math.max(20, h * 0.06), Math.max(0, a), null, l * 0.9);
+      C.titre(ctx, s, BZ.niveau(n).nom, l / 2, h * 0.31, Math.min(l * 0.075, h * 0.13) * g, Math.max(0, a), C.or(s), l * 0.92);
       if (v < 0.3) {
         ctx.fillStyle = 'rgba(255, 255, 255, ' + (1 - v / 0.3) + ')';
         ctx.fillRect(0, 0, l, h);

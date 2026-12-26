@@ -39,7 +39,7 @@
     }
   };
 
-  P.explosion = function (x, y, r, creux, couleur, papiers) {
+  P.explosion = function (x, y, r, creux, couleur, papiers, sansFeu) {
     var e = { x: x, y: y, r: r, creux: creux, t: 0, boules: [], fumees: [], pics: [], graine: Math.random() * 1000, k: r / 92 },
       i,
       a,
@@ -64,7 +64,8 @@
       });
     }
     for (i = 0; i < 26; i++) e.pics.push(i % 2 ? h(0.62, 0.78) : h(1.05, 1.5));
-    this.boums.push(e);
+    // sansFeu : pas de boule de feu ni de nuage, seulement les débris, les braises et la secousse
+    if (!sansFeu) this.boums.push(e);
     if (this.boums.length > 9) this.boums.shift();
     this.secousse = Math.min(1.25, this.secousse + 0.42 + r / 190);
     var n = Math.round(15 * e.k);

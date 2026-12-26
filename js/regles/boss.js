@@ -28,6 +28,10 @@
     e.bossAlarme = true;
     this.dire('bossAlarme');
   };
+  /* Le mode « Contre le boss » : la partie finit quand la machine meurt, et celui qui l'a abattue gagne. */
+  P.contreBoss = function () {
+    return !!this.etat.options.contreBoss;
+  };
   P.peutVenirBoss = function () {
     var e = this.etat;
     return !!e.options.boss && !e.boss && !e.cafe.actif && !e.msDemandee && !e.fini && e.phase !== 'choix';
@@ -223,7 +227,7 @@
     if (q.pv > 0) return;
     e.boss = null;
     e.bossVaincu = par;
-    if (!b.mort || this.revient()) e.recompense = par;
+    if (!this.contreBoss() && (!b.mort || this.revient())) e.recompense = par;
     this.dire('bossMort', { id: par, x: q.x, y: q.y });
   };
 

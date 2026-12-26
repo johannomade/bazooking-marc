@@ -86,7 +86,7 @@ h2 { font-size: 1.7em; line-height: 1.1; }
 .carte button { border: 0; border-radius: 0; background: transparent; min-height: 62px; } .carte button:hover { background: rgba(130, 130, 190, .25); }
 .fl { width: 50px; flex: none; font-size: 30px !important; font-weight: bold; color: var(--moi); } .val { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .etiq { font-size: .82em; color: var(--doux); } .val strong { font-size: 1.08em; line-height: 1.08; text-wrap: balance; }
-#coches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 5px; }
+#coches { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 5px; }
 .coche { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px 2px; font-size: 13px; line-height: 1.1; border-radius: 12px; background: transparent; opacity: .55; position: relative; } .coche canvas { width: 40px; height: 40px; filter: grayscale(1); }
 .coche.mis { background: #efeaff; color: #2b2140; opacity: 1; } body.cahier .coche.mis, body.graphe .coche.mis { background: #fffefa; } body.graphe .coche { border-radius: 0; } .coche.mis canvas { filter: none; }
 .coche::after { content: "✕"; position: absolute; top: 4px; right: 7px; font-size: 14px; font-weight: bold; } .coche.mis::after { content: "✓"; color: #17803d; font-size: 18px; }
@@ -152,7 +152,7 @@ body.anime #volet { background: rgba(43, 36, 67, .985); } body.cahier #volet, bo
 /* ---------- campagne solo ---------- */
 .boutons { display: grid; grid-template-columns: repeat(2, minmax(0, 330px)); gap: 12px; align-items: stretch; }
 .boutons button { width: auto; min-width: 0; padding-left: 14px; padding-right: 14px; font-size: 1.22em; }
-#t-reprendre { grid-column: 1 / 3; } #t-campagne { font-size: 1.45em; }
+#t-reprendre { grid-column: 1 / 3; }
 #campagne { align-items: center; justify-content: center; padding: 10px; background: rgba(34, 26, 62, .45); } body.cahier #campagne, body.graphe #campagne { background: rgba(255, 255, 255, .55); }
 .tete-campagne { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; } #c-compte { color: var(--doux); }
 #niveaux { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; overflow: auto; min-height: 0; padding: 3px; touch-action: pan-y; }
@@ -169,8 +169,8 @@ body.anime #volet { background: rgba(43, 36, 67, .985); } body.cahier #volet, bo
 #bilan { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; width: min(640px, 94vw); max-height: 94vh; overflow: auto; padding: 20px 22px; text-align: center; background: var(--fond); border: var(--ep) solid var(--bord); border-radius: 18px; animation: arrive .25s; } body.graphe #bilan { border-radius: 0; }
 @keyframes arrive { from { opacity: 0; } }
 #bilan h2 { font-size: 2.2em; } #bilan.gagne h2 { color: var(--moi); } #bilan.perdu h2 { color: var(--alerte); } #r-phrase { margin: 8px 0 16px; font-size: 1.1em; text-wrap: balance; } #r-boutons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-@media (max-height: 640px), (max-width: 900px) { .boutons { gap: 8px; } .boutons button { font-size: 1.08em; min-height: 54px; } #t-campagne { font-size: 1.25em; } .niveau { min-height: 88px; padding: 6px 8px; } #mission { width: 250px; font-size: 13px; padding: 6px 9px 8px; } #bilan { padding: 12px 14px; } #bilan h2 { font-size: 1.7em; } }
-@media (max-height: 480px) { #t-reprendre { grid-column: auto; } .boutons button { min-height: 44px; } #mission { width: 215px; font-size: 12px; position: relative; z-index: 2; } #n-but:has(~ #n-aide:not([hidden])) { display: none; } .niveau { min-height: 108px; } #niveaux { grid-template-columns: repeat(4, minmax(0, 1fr)); } #r-phrase { margin: 4px 0 9px; } }
+@media (max-height: 640px), (max-width: 900px) { .boutons { gap: 8px; } .boutons button { font-size: 1.08em; min-height: 54px; } .niveau { min-height: 88px; padding: 6px 8px; } #mission { width: 250px; font-size: 13px; padding: 6px 9px 8px; } #bilan { padding: 12px 14px; } #bilan h2 { font-size: 1.7em; } }
+@media (max-height: 480px) { #t-reprendre { grid-column: auto; } .colonne { gap: 6px; } .boutons { gap: 6px; } .boutons button { min-height: 44px; padding-top: 2px; padding-bottom: 2px; line-height: 1.1; } .boutons small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #mission { width: 215px; font-size: 12px; position: relative; z-index: 2; } #n-but:has(~ #n-aide:not([hidden])) { display: none; } .niveau { min-height: 108px; } #niveaux { grid-template-columns: repeat(4, minmax(0, 1fr)); } #r-phrase { margin: 4px 0 9px; } }
 @media (min-width: 1700px) and (min-height: 900px) { .boutons { grid-template-columns: repeat(2, 440px); gap: 16px; } #mission { width: 360px; font-size: 18px; } .niveau { min-height: 150px; } .niveau canvas { width: 48px; height: 48px; } #campagne .panneau { max-width: 1320px; } }
 
 /* ---------- choix du personnage ---------- */
@@ -181,3 +181,21 @@ body.anime #volet { background: rgba(43, 36, 67, .985); } body.cahier #volet, bo
 .perso { display: flex; flex-direction: column; align-items: center; padding: 6px 4px 8px; background: var(--fond2); } .perso canvas { width: 80px; height: 88px; } .perso strong { font-size: 1.1em; line-height: 1.15; } .perso small { font-size: .76em; color: var(--doux); line-height: 1.1; } .perso:hover { border-color: var(--moi); } .perso.mis { border-color: var(--moi); box-shadow: 0 0 0 3px var(--moi); }
 @media (max-height: 560px), (max-width: 900px) { #p-liste { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 7px; } .perso canvas { width: 62px; height: 68px; } }
 @media (max-height: 560px) { #menu .panneau { overflow: auto; } #menu .panneau > * { flex: none; } #menu .pied { position: sticky; bottom: -9px; padding: 4px 0; background: var(--fond2); } }
+.tete img { width: 1.3em; height: 1.3em; display: block; }
+
+/* ---------- l'atelier ---------- */
+.perso.plus { border-style: dashed; background: transparent; } .perso.plus b { font-size: 3.4em; line-height: 1; color: var(--moi); }
+.cree { position: relative; display: flex; } .cree .perso { flex: 1; } .crayon { position: absolute; top: 0; right: 0; width: 44px; height: 44px; min-width: 44px; min-height: 44px; font-size: 20px; background: transparent; border-color: transparent; box-shadow: none; }
+#atelier { align-items: center; justify-content: center; padding: 10px; background: rgba(34, 26, 62, .45); } body.cahier #atelier, body.graphe #atelier { background: rgba(255, 255, 255, .55); }
+#atelier .panneau { max-width: 1040px; } #atelier .pied p { color: var(--alerte); font-weight: bold; text-align: center; flex: 1; } #atelier button:disabled { opacity: .45; cursor: default; }
+.a-corps { display: flex; gap: 18px; min-height: 0; } #a-modele { width: 190px; flex: none; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+#a-image { width: 140px; height: 154px; } #a-nom { font-size: 1.4em; } #a-surnom { color: var(--doux); min-height: 2.5em; }
+#a-couleur { display: flex; align-items: center; gap: 8px; padding: 0 14px; background: var(--fond2); } #a-couleur i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--bord); }
+#a-choix { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; } #a-onglets { display: flex; gap: 8px; } #a-onglets button { flex: 1; font-weight: bold; background: var(--fond2); } #a-onglets .mis, #a-clavier .mis { background: var(--mis); color: #23304d; }
+#a-tetes { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 6px; overflow: auto; max-height: 380px; padding: 3px; } .choix-tete { height: 54px; font-size: 32px; line-height: 1; background: var(--fond2); font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; display: flex; align-items: center; justify-content: center; } .choix-tete img { width: 40px; height: 40px; } .choix-tete.mis { outline: 4px solid var(--moi); }
+#a-texte { display: flex; flex-direction: column; gap: 10px; overflow: auto; min-height: 0; } .a-ligne { display: flex; gap: 8px; } .a-ligne button { padding: 0 14px; background: var(--fond2); white-space: nowrap; }
+#a-champ { flex: 1; min-width: 0; height: 48px; font: bold 20px var(--police); padding: 0 12px; color: #23304d; background: #fffefa; border: var(--ep) solid var(--bord); border-radius: 10px; user-select: text; -webkit-user-select: text; }
+#a-idees { display: flex; flex-wrap: wrap; gap: 6px; } #a-idees button { padding: 0 11px; min-height: 44px; background: var(--fond2); font-size: .92em; }
+#a-clavier { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; } #a-clavier button { min-width: 0; min-height: 44px; font-weight: bold; font-size: 1.1em; background: var(--fond2); } #a-clavier .large { grid-column: span 2; font-size: .95em; }
+@media (pointer: coarse) { #a-clavier { display: none; } } /* au doigt, le champ ouvre le clavier du téléphone */
+@media (max-height: 560px), (max-width: 900px) { #a-modele { width: 130px; } #a-image { width: 80px; height: 88px; } #atelier .panneau { height: 100%; } .a-corps { flex: 1; } #a-choix { gap: 6px; } #a-tetes { max-height: none; } }

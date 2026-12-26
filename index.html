@@ -92,10 +92,11 @@
     <h1 id="logo" aria-label="BazooKing"></h1>
     <p class="accroche">La réunion de 11 h a très mal tourné. Surtout pour Marc.</p>
     <div class="boutons">
-      <button id="t-campagne" class="grand"><span>Campagne solo</span><small>15 niveaux, 15 casse-têtes à l’explosif</small></button>
+      <button id="t-campagne" class="grand"><span>Campagne solo</span><small>15 casse-têtes de plus en plus tordus</small></button>
+      <button id="t-tuto" class="grand"><span>Tuto</span><small>15 niveaux pour apprendre les armes</small></button>
       <button id="t-perso" class="perso-b"></button>
       <button id="t-jouer" class="grand"><span>Match à mort</span><small>Chacun pour soi, le premier à 10 frags gagne</small></button>
-      <button id="t-boss" class="grand"><span>Contre le boss</span><small>La machine à café est en panne : tirez dessus !</small></button>
+      <button id="t-boss" class="grand"><span>Contre le boss</span><small>Abats la machine à café et tu gagnes la partie</small></button>
       <button id="t-equipe" class="grand"><span>Match en équipe</span><small>La première équipe à 10 frags gagne</small></button>
       <button id="t-debout" class="grand"><span>Dernière équipe debout</span><small>En équipe, et personne ne réapparaît</small></button>
       <button id="t-sable" class="grand"><span>Bac à sable</span><small>Toutes les armes à l’infini, et c’est toujours ton tour</small></button>
@@ -105,10 +106,10 @@
   <div class="reserve"></div>
 </section>
 
-<!-- ===== Campagne solo ===== -->
+<!-- ===== Tuto et campagne solo ===== -->
 <section id="campagne" class="ecran" hidden>
   <div class="panneau">
-    <div class="tete-campagne"><h2>Tableau de chasse</h2><p id="c-compte"></p><button id="c-perso" class="perso-b"></button></div>
+    <div class="tete-campagne"><h2 id="c-titre">Tuto</h2><p id="c-compte"></p><button id="c-perso" class="perso-b"></button></div>
     <div id="niveaux"></div>
     <div class="pied"><button id="c-retour" class="grand second">Retour</button><p id="c-regle"><span>★ Moins tu tires, plus tu as d’étoiles. Les essais ratés comptent.</span><span id="c-garde"></span></p></div>
   </div>
@@ -120,6 +121,26 @@
     <h2>Choisis ton personnage</h2>
     <div id="p-liste"></div>
     <div class="pied"><button id="p-retour" class="grand second">Retour</button></div>
+  </div>
+</section>
+
+<!-- ===== Atelier : créer un stickman ===== -->
+<section id="atelier" class="ecran" hidden>
+  <div class="panneau">
+    <h2 id="a-titre">Crée ton stickman</h2>
+    <div class="a-corps">
+      <div id="a-modele"><canvas id="a-image" width="280" height="308"></canvas><strong id="a-nom"></strong><small id="a-surnom"></small><button id="a-couleur"><i></i>Autre couleur</button></div>
+      <div id="a-choix">
+        <div id="a-onglets"><button id="a-o-tete">Tête</button><button id="a-o-nom">Nom</button><button id="a-o-surnom">Sous-titre</button></div>
+        <div id="a-tetes"></div>
+        <div id="a-texte" hidden>
+          <div class="a-ligne"><input id="a-champ" type="text" autocomplete="off" spellcheck="false"><button id="a-hasard">Au hasard</button><button id="a-vider">Effacer</button></div>
+          <div id="a-idees"></div>
+          <div id="a-clavier"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pied"><button id="a-retour" class="grand second">Retour</button><button id="a-supprimer" class="grand second" hidden>Supprimer</button><p id="a-note"></p><button id="a-valider" class="grand">Je le prends !</button></div>
   </div>
 </section>
 
@@ -152,6 +173,8 @@
 <script src="js/donnees/carte.js"></script>
 <script src="js/donnees/campagne.js"></script>
 <script src="js/donnees/solutions.js"></script>
+<script src="js/donnees/puzzles.js"></script>
+<script src="js/donnees/solutions-puzzles.js"></script>
 <script src="js/donnees/phrases.js"></script>
 <script src="js/donnees/narratif.js"></script>
 <script src="js/donnees/sauvegarde.js"></script>
@@ -169,6 +192,7 @@
 <script src="js/affichage/fond.js"></script>
 <script src="js/affichage/decor.js"></script>
 <script src="js/affichage/pantin.js"></script>
+<script src="js/affichage/tetes.js"></script>
 <script src="js/affichage/bonhommes.js"></script>
 <script src="js/affichage/effets.js"></script>
 <script src="js/affichage/objets.js"></script>
@@ -177,11 +201,13 @@
 <script src="js/son.js"></script>
 <script src="js/commentateur.js"></script>
 <script src="js/interface.js"></script>
+<script src="js/atelier.js"></script>
 <script src="js/ecrans.js"></script>
 <script src="js/souris.js"></script>
 <script src="js/cinema.js"></script>
 <script src="js/histoire.js"></script>
 <script src="js/scenes.js"></script>
+<script src="js/scenes-puzzles.js"></script>
 <script src="js/campagne.js"></script>
 <script src="js/principal.js"></script>
 <script src="js/realisateur.js"></script>

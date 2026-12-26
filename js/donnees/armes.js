@@ -44,7 +44,7 @@
      apocalypse   « nombre » codes tombent partout en « duree » s,
                     sauf à moins de « epargne » de celui qui la lance
 
-   Les armes spéciales (special: true) se gagnent seulement en abattant le boss.
+   Les armes spéciales (special: true) se gagnent en abattant le boss, ou se cochent dans la préparation du match.
      eclats       (roquette) nombre de morceaux, réglés dans « petits »
      traverse     (frappe) ne s'arrête pas : rebondit et creuse jusqu'en bas
      interne      jamais donnée à un joueur (le café du boss, la caisse qui saute)
@@ -76,13 +76,17 @@
       aide: 'Maintiens le clic gauche pour viser et charger. Celui qui la reçoit la refile au voisin. Elle explose après 5 secondes.'
     },
     {
-      id: 'clavier', phrase: ['a balancé son <em>mot de passe</em> à', 'prend'],
+      id: 'clavier', phrase: ['a fait changer son <em>mot de passe</em> à', 'pour', 'dégât'], // le troisième mot remplace « point »
       nom: 'Change ton mot de passe', type: 'rafale', quantite: ILLIMITE,
       degats: 4, nombre: 15, duree: 2, creux: 10, force: 0,
       vitesse: 19, dispersion: 2.4, portee: 1300,
       signes: 'A@z3rTy!7#Kx$9%',
-      reclame: ['Mot de passe expiré !', 'Trop court !', 'Il manque une majuscule !', 'Il manque un hiéroglyphe !', 'Déjà utilisé en 2009 !', 'Trop facile à deviner !', 'Il manque un chiffre premier !', 'Les deux ne correspondent pas !', 'Ne le note pas sur un post-it !'],
-      dessin: 'motdepasse', son: 'clavier',
+      // une phrase par tir, dans l'ordre, puis on recommence
+      reclame: ['Il manque une majuscule !', 'Il faut un chiffre !', 'Il faut un caractère spécial !', 'Il manque un hiéroglyphe !', 'Mot de passe déjà utilisé !',
+        'Trop court !', 'Trop long !', 'Trop facile à deviner !', 'Il ressemble trop à l’ancien !', 'Il manque un chiffre premier !', 'Pas ta date de naissance !',
+        'Les deux ne correspondent pas !', 'Il faut un emoji !', 'Pas deux lettres pareilles !', 'Déjà pris par un collègue !', 'Il doit rimer !',
+        'Ne le note pas sur un post-it !', 'Expiré. On recommence !'],
+      dessin: 'motdepasse', main: 'pistolet', son: 'clavier',
       aide: 'Maintiens le clic gauche pour bombarder de caractères spéciaux, puis balaie avec le curseur.'
     },
     {

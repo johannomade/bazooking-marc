@@ -4,7 +4,8 @@
   var BZ = (window.BZ = window.BZ || {});
   var CLE = 'bazooking-marc.'; // à part : la partie gardée par la version de Trunks n'est pas touchée
 
-  var memoire = null;
+  var memoire = null,
+    memoireP = null;
   function lire(n) {
     try {
       return JSON.parse(localStorage.getItem(CLE + n));
@@ -28,13 +29,19 @@
     }
   }
 
+  /* Le prénom d'aujourd'hui de quelqu'un qui a été renommé. */
+  function nouveau(nom) {
+    return BZ.ANCIENS_NOMS[nom] || nom;
+  }
   /* Une partie écrite avec d'anciennes armes reste jouable après une modification de armes.js. */
   function reparer(e) {
     e.options = BZ.Options.verifier(e.options);
     e.bonshommes.forEach(function (b) {
-      if (b.nom === 'Jordan') b.nom = 'Jordane';
-      BZ.COMBATTANTS.forEach(function (f) {
-        if (f.nom === b.nom) b.tete = f.tete;
+      b.nom = nouveau(b.nom);
+      BZ.personnages().forEach(function (f) {
+        if (f.nom !== b.nom) return;
+        b.tete = f.tete;
+        if (BZ.ANCIENS_SURNOMS.indexOf(b.surnom) >= 0) b.surnom = f.surnom; // un surnom gagné en jouant reste
       });
       BZ.ARMES.forEach(function (a) {
         if (b.munitions[a.id] == null) b.munitions[a.id] = a.bonus || e.options.armes[a.id] === false ? 0 : a.quantite;
@@ -67,6 +74,16 @@
     return e;
   }
 
+  function progression(c, total) {
+    c = c || {};
+    return {
+      ouvert: Math.max(1, Math.min(total, c.ouvert || 1)),
+      reussis: Array.isArray(c.reussis) ? c.reussis : [],
+      etoiles: c.etoiles || {},
+      tirs: c.tirs || {}
+    };
+  }
+
   BZ.Sauvegarde = {
     options: function () {
       var o = lire('options');
@@ -83,9 +100,21 @@
       ecrire('options', o);
       ecrire('outils', 1);
     },
+    /* Les personnages créés dans l'atelier : [{ nom, surnom, tete, couleur }]. */
+    persos: function () {
+      var l = lire('persos'),
+        vus = {};
+      return (Array.isArray(l) ? l.map(BZ.ficheCreee) : []).filter(function (f) {
+        if (!f || vus[f.nom]) return false;
+        return (vus[f.nom] = true);
+      });
+    },
+    garderPersos: function (l) {
+      ecrire('persos', l);
+    },
     /* Le prénom du personnage choisi. */
     moi: function () {
-      return lire('moi') || BZ.YO.nom;
+      return nouveau(lire('moi') || BZ.YO.nom);
     },
     garderMoi: function (nom) {
       ecrire('moi', nom);
@@ -93,7 +122,7 @@
     /* Les adversaires de la dernière partie : la suivante prend les autres d'abord. */
     derniers: function () {
       var l = lire('derniers');
-      return Array.isArray(l) ? l : [];
+      return Array.isArray(l) ? l.map(nouveau) : [];
     },
     garderDerniers: function (bonshommes) {
       ecrire('derniers', bonshommes.map(function (b) {
@@ -123,16 +152,10 @@
         ecrire('partie', p);
       }
     },
-    /* Campagne solo. ouvert = dernier niveau ouvert ; reussis = numéros réussis ; etoiles = le meilleur score de chaque niveau (1 à 3) ;
+    /* Le tuto (clé « campagne », son nom d'avant). ouvert = dernier niveau ouvert ; reussis = numéros réussis ; etoiles = le meilleur score de chaque niveau (1 à 3) ;
        tirs = tirs faits sur un niveau depuis la dernière réussite, essais ratés compris. */
     campagne: function () {
-      var c = lire('campagne') || memoire || {};
-      return {
-        ouvert: Math.max(1, Math.min(BZ.NIVEAUX.length, c.ouvert || 1)),
-        reussis: Array.isArray(c.reussis) ? c.reussis : [],
-        etoiles: c.etoiles || {},
-        tirs: c.tirs || {}
-      };
+      return progression(lire('campagne') || memoire, BZ.NIVEAUX.length);
     },
     garderCampagne: function (c) {
       memoire = c; // si le navigateur refuse d'écrire, la progression tient au moins jusqu'à la fermeture
@@ -141,6 +164,17 @@
     /* Faux si le navigateur a refusé de garder la progression. */
     campagneGardee: function () {
       return !memoire || !!lire('campagne');
+    },
+    /* La campagne solo : même forme, numéros 1 à 15, clé « puzzles ». */
+    puzzles: function () {
+      return progression(lire('puzzles') || memoireP, BZ.PUZZLES.length);
+    },
+    garderPuzzles: function (c) {
+      memoireP = c;
+      ecrire('puzzles', c);
+    },
+    puzzlesGardes: function () {
+      return !memoireP || !!lire('puzzles');
     },
     effacerPartie: function () {
       effacer('partie');

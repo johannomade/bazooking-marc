@@ -10,7 +10,9 @@
     var t = this;
     this.app = app;
     this.o = BZ.Sauvegarde.options();
+    BZ.PERSOS = BZ.Sauvegarde.persos();
     BZ.choisirMoi(BZ.Sauvegarde.moi());
+    this.atelier = new BZ.Atelier(this);
     $('logo').innerHTML = 'BAZOOKING'
       .split('')
       .map(function (l, i) {
@@ -79,7 +81,7 @@
   P.montrer = function (nom) {
     var app = this.app;
     app.ecran = nom;
-    ['titre', 'campagne', 'menu', 'persos', 'fin'].forEach(function (n) {
+    ['titre', 'campagne', 'menu', 'persos', 'atelier', 'fin'].forEach(function (n) {
       $(n).hidden = n !== nom;
     });
     $('hud').hidden = nom !== 'jeu';
@@ -102,7 +104,7 @@
       graphe = this.o.style === 'graphe';
     ['t', 'm', 'c'].forEach(function (k) {
       $(k + '-perso').innerHTML =
-        '<i class="tete" style="background:' + f.couleur + '">' + (graphe ? '' : f.tete) + '</i><span><small>Ton personnage</small><strong>' + f.nom + '</strong></span>';
+        '<i class="tete" style="background:' + f.couleur + '">' + (graphe ? '' : BZ.teteHtml(f.tete)) + '</i><span><small>Ton personnage</small><strong>' + f.nom + '</strong></span>';
     });
   };
   P.persos = function () {
@@ -133,8 +135,36 @@
         BZ.Sauvegarde.garderMoi(f.nom);
         t.montrer(t.avant || 'titre');
       });
-      d.appendChild(b);
+      if (!f.cree) {
+        d.appendChild(b);
+        return;
+      }
+      // un personnage créé : un crayon pour le modifier ou le supprimer
+      var boite = document.createElement('div'),
+        crayon = document.createElement('button');
+      boite.className = 'cree';
+      crayon.className = 'crayon';
+      crayon.textContent = '✎';
+      crayon.title = 'Modifier ' + f.nom;
+      crayon.setAttribute('aria-label', crayon.title);
+      crayon.addEventListener('click', function () {
+        BZ.Son.clic();
+        t.atelier.ouvrir(f);
+      });
+      boite.appendChild(b);
+      boite.appendChild(crayon);
+      d.appendChild(boite);
     });
+    if (BZ.PERSOS.length >= BZ.Atelier.MAXIMUM) return;
+    var plus = document.createElement('button');
+    plus.className = 'perso plus';
+    plus.id = 'p-plus';
+    plus.innerHTML = '<b>+</b><strong>Créer</strong><small>un nouveau stickman</small>';
+    plus.addEventListener('click', function () {
+      BZ.Son.clic();
+      t.atelier.ouvrir();
+    });
+    d.insertBefore(plus, d.firstChild);
   };
 
   P.titre = function () {
@@ -202,7 +232,7 @@
     });
     var k = $('coches');
     k.innerHTML = '';
-    var armes = BZ.Options.armesDepart(),
+    var armes = BZ.Options.armesChoix(),
       n = armes.filter(function (a) {
         return o.armes[a.id];
       }).length;
@@ -269,6 +299,7 @@
     $('f-phrase').textContent = BZ.phraseFin(nul ? 'egalite' : gagne ? 'victoire' : 'defaite', nom)
       .replace(/L’équipe des (\S+) (gagne|l’emporte|est)/, 'L’équipe des $1 $2')
       .replace('Victoire de L’', 'Victoire de l’');
+    if (e.fini.boss) $('f-phrase').textContent = nom + ' a abattu la machine à café, et gagne la partie.';
     var narr = j.narratif();
     $('f-journal').hidden = !narr;
     if (narr) {
@@ -294,7 +325,7 @@
         '</td><td><i class="tete" style="background:' +
         b.couleur +
         '">' +
-        b.tete +
+        BZ.teteHtml(b.tete) +
         '</i></td><td class="g"><b>' +
         b.nom +
         '</b> <small>' +
@@ -350,7 +381,7 @@
         '<div class="prix"><i class="tete" style="background:' +
         r.q.b.couleur +
         '">' +
-        r.q.b.tete +
+        BZ.teteHtml(r.q.b.tete) +
         '</i><div><strong>' +
         r.p.nom +
         '</strong><span><b>' +

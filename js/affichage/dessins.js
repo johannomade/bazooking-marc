@@ -37,6 +37,13 @@
           c.trait([x, -13, x + 2.5, -16, x - 1.5, -19, x + 1, -23], { s: '#ff6b57', e: 2 });
         });
     },
+    pistolet: function (c) {
+      // un petit pistolet, pour tirer des mots de passe
+      c.forme([-3, 0, 5, 0, 3, 13, -5, 13], { f: '#8a5a3c', e: 2 });
+      c.trait([5, 5, 10, 5, 10, 0], { e: 1.8 });
+      c.forme([-6, -7, 20, -7, 20, 1, -6, 1], { f: '#8b93a8', e: 2.2 });
+      c.rect(16, -9.5, 2.5, 3, { f: '#2b3048', e: 1, h: 0 });
+    },
     motdepasse: function (c) {
       // la fenêtre qui surgit : cadenas et petits points
       c.rect(-17, -12, 36, 25, { f: '#f7f9ff', e: 2.4 });
@@ -215,6 +222,7 @@
     bazooka: 0.95,
     patate: 1,
     motdepasse: 0.95,
+    pistolet: 0.9,
     telecommande: 0.85,
     batterie: 1,
     imprimante: 0.9,

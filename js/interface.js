@@ -328,7 +328,7 @@
         '<i class="tete" style="background:' +
           b.couleur +
           '">' +
-          b.tete +
+          BZ.teteHtml(b.tete) +
           '</i><span><small>' +
           (b.humain ? 'À toi de jouer' : 'Au tour de') +
           '</small><strong>' +
@@ -365,7 +365,7 @@
     l.forEach(function (q) {
       h +=
         '<li>' +
-        (q.tete ? '<i class="tete" style="background:' + q.c + '">' + q.tete + '</i>' : '<i class="tete">🎙️</i>') +
+        (q.tete ? '<i class="tete" style="background:' + q.c + '">' + BZ.teteHtml(q.tete) + '</i>' : '<i class="tete">🎙️</i>') +
         '<div>' +
         BZ.ligneVolet(q) +
         (q.faits ? '<small>' + q.faits + '</small>' : '') +
@@ -394,6 +394,7 @@
     if (e.cafe.actif) return 'mort subite !';
     if (e.msDemandee) return 'le café arrive…';
     if (e.bossAlarme) return 'ALERTE : la machine à café est en panne…';
+    if (j.contreBoss()) return 'tour ' + e.table + ' · abats la machine';
     if (j.but()) return 'tour ' + e.table + ' · premier à ' + j.but();
     if (n) return 'tour ' + e.table + ' / ' + n;
     if (m) {
@@ -425,7 +426,7 @@
           '</b><i class="tete" style="background:' +
           b.couleur +
           '">' +
-          (graphe ? '' : b.tete) +
+          (graphe ? '' : BZ.teteHtml(b.tete)) +
           '</i><span class="nom">' +
           b.nom +
           (b.mort && j.revient() ? ' ↻' + j.attenteRetour(b) : '') +

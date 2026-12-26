@@ -110,11 +110,11 @@
       mun = {},
       premiere = null;
     BZ.ARMES.forEach(function (a) {
-      if (a.special) return; // seulement en abattant le boss
-      mun[a.id] = a.bonus || o.armes[a.id] === false ? 0 : a.quantite;
+      if (a.special && !o.armes[a.id]) return; // cochée au menu, ou gagnée en abattant le boss
+      mun[a.id] = (a.bonus ? o.armes[a.id] === true : o.armes[a.id] !== false) ? a.quantite : 0;
       if (mun[a.id] && !premiere) premiere = a.id;
     });
-    if (humain) for (var cadeau in R.enPlusPourYo) mun[cadeau] = R.enPlusPourYo[cadeau];
+    if (humain) for (var cadeau in R.enPlusPourYo) mun[cadeau] = (mun[cadeau] || 0) + R.enPlusPourYo[cadeau];
     if (humain && o.sable)
       BZ.ARMES.forEach(function (a) {
         if (!a.interne) mun[a.id] = BZ.ILLIMITE;
@@ -231,7 +231,11 @@
         b.munitions[a.id] = i ? 0 : n.armes[a.id] || 0;
       });
       b.arme = Object.keys(n.armes)[0];
-      if (i) b.cables = b.drones = 0; // Yo garde les câbles et le drone de départ
+      if (i) b.cables = b.drones = 0; // dans le tuto, Yo garde les câbles et le drone de départ
+      else if (e.options.campagne > 100) {
+        b.cables = n.cables || 0;
+        b.drones = n.drones || 0;
+      }
     });
     e.ordre = [0];
     (n.caisses || []).forEach(function (c) {
@@ -795,6 +799,7 @@
   /* Frags à atteindre pour gagner ; 0 = pas de but de ce genre. */
   P.but = function () {
     var o = this.etat.options;
+    if (this.contreBoss()) return 0;
     return (o.mode === 'br' ? o.frags : o.fragsEq) || 0;
   };
   P.fragsEquipe = function (id) {
@@ -1162,7 +1167,7 @@
     var dispo = this.armesDispo(b);
     if (!dispo.length && !this.puzzle()) {
       // plus rien en stock : on lui rend une arme cochée au hasard
-      var l = BZ.Options.armesDepart().filter(function (a) {
+      var l = BZ.Options.armesChoix().filter(function (a) {
         return e.options.armes[a.id];
       });
       b.munitions[l[Math.floor(BZ.tirage(e) * l.length)].id] = 1;
@@ -1224,6 +1229,8 @@
         reste = v.length - (yo.mort ? 0 : 1);
       if (!yo.mort && reste && this.armesDispo(yo).length) return false;
       e.fini = { gagnant: !yo.mort && !reste ? 0 : null, raison: yo.mort ? 'mort' : reste ? 'munitions' : null, reste: reste };
+    } else if (this.contreBoss() && e.bossVaincu != null) {
+      e.fini = { gagnant: e.bossVaincu, boss: true };
     } else if (e.options.mode === 'br') {
       var c = this.classement(),
         but = this.but(),
@@ -1276,9 +1283,11 @@
     );
   };
   P.classement = function () {
-    var t = this;
-    return this.etat.bonshommes.slice().sort(function (a, b) {
-      return t.comparer(a, b) || a.id - b.id;
+    var t = this,
+      e = this.etat,
+      roi = this.contreBoss() && e.bossVaincu != null ? e.bossVaincu : -1; // celui qui a abattu la machine est premier
+    return e.bonshommes.slice().sort(function (a, b) {
+      return (b.id === roi) - (a.id === roi) || t.comparer(a, b) || a.id - b.id;
     });
   };
   P.empreinte = function () {

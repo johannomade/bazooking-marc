@@ -53,7 +53,7 @@
     [410, 'rate', 'Ce tir de {A} sera évoqué à l’entretien annuel.', 'Ce tir sera évoqué à l’entretien annuel.'],
     [411, 'rate', '{A} a respecté les distances de sécurité avec sa cible.', 'Les distances de sécurité avec la cible sont respectées.'],
     [421, 'rateYo', '{A}, la cible était de l’autre côté. De la semaine.', 'La cible était de l’autre côté. De la semaine.'],
-    [422, 'rateYo', 'Le Maître du jeu maîtrise surtout le « du ».', 'Le Maître du jeu maîtrise surtout le « du ».'],
+    [422, 'rateYo', '{A}, champion d’absentéisme : même le tir a séché.', 'Même le tir a séché.'],
     [423, 'rateYo', '{A} a tiré. L’univers a poliment décliné l’invitation.', 'Tir effectué. L’univers a poliment décliné l’invitation.'],
     [424, 'rateYo', 'Superbe tir, {A}. Personne n’a été dérangé.', 'Superbe tir. Personne n’a été dérangé.'],
     [425, 'rateYo', '{A}, la souris fonctionne. On a vérifié. Désolé.', 'La souris fonctionne. On a vérifié. Désolé.'],
