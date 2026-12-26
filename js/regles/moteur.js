@@ -64,7 +64,9 @@
       n,
       i,
       eq;
-    var fiches = BZ.nouveauxDabord(BZ.melanger(e, BZ.autres()), test.derniers);
+    // campagne : toujours le même nombre de fiches à mélanger, sinon un stickman créé change le hasard et les solutions
+    var autres = e.options.campagne ? BZ.autres().slice(0, BZ.COMBATTANTS.length) : BZ.autres();
+    var fiches = BZ.nouveauxDabord(BZ.melanger(e, autres), test.derniers);
     fiches = fiches
       .filter(function (f) {
         return !f.reserve;
