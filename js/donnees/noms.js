@@ -24,7 +24,7 @@
     { nom: 'Sébastien', surnom: 'Metaaaaaal !', tete: '🧔‍♂️', couleur: '#c47f4a' },
     { nom: 'Majid', surnom: 'Alcool joyeux', tete: '🐨', couleur: '#5b8dff' },
     { nom: 'Solange', surnom: 'Sécurité renforcée', tete: '👮‍♀️', couleur: '#e0b02e' },
-    { nom: 'Bruno', surnom: 'Vieux-Modem', tete: '🎃', couleur: '#ff6b1a' },
+    { nom: 'Benoît', surnom: 'Vieux-Modem', tete: '🎃', couleur: '#ff6b1a' },
     { nom: 'Aurélien', surnom: 'En copie cachée', tete: '😈', couleur: '#a66bff' },
     { nom: 'Charly', surnom: 'Macho Man', tete: '👨‍🦲', couleur: '#ff9fc2' },
     { nom: 'Muriel', surnom: 'Big Big Boss', tete: '👱‍♀️', couleur: '#ff4f79' },
@@ -59,7 +59,7 @@
   };
 
   /* Prénoms et sous-titres d'avant le 26/12/2026, pour les parties et les choix déjà gardés. */
-  BZ.ANCIENS_NOMS = { Jordan: 'Jordane', 'Aminata': 'Aurélien', 'Kévin': 'Charly', 'Mehdi': 'Muriel', 'Odile': 'Sarah', 'Patrice': 'Laurent', 'Carmen': 'Sandra', 'Oscar': 'Émilie' };
+  BZ.ANCIENS_NOMS = { 'Bruno': 'Benoît', Jordan: 'Jordane', 'Aminata': 'Aurélien', 'Kévin': 'Charly', 'Mehdi': 'Muriel', 'Odile': 'Sarah', 'Patrice': 'Laurent', 'Carmen': 'Sandra', 'Oscar': 'Émilie' };
   BZ.ANCIENS_SURNOMS = ['le Maître du jeu', 'Pièce-Jointe', 'Répondre-à-Tous', 'Ctrl-Zède', 'le Stagiaire', 'Tableau-Croisé', 'Mot-de-Passe', 'Bourrage-Papier', 'Point-Hebdo', 'Mille-Onglets', 'Micro-Coupé', 'Pause-Café', 'Wifi-Instable', 'Pense-Bête', 'Dernière-Version', 'Écran-Bleu', 'Mise-à-Jour', 'Vieux-Modem', 'Copie-Cachée', 'Barre-Espace', 'Clic-Droit', 'Tout-Majuscules', 'Disque-Plein', 'Hors-Ligne', 'Objet-Vide'];
 
   BZ.EQUIPES = [

@@ -31,7 +31,11 @@
 
   /* Le prénom d'aujourd'hui de quelqu'un qui a été renommé. */
   function nouveau(nom) {
-    return BZ.ANCIENS_NOMS[nom] || nom;
+    // un stickman créé par Yo peut reprendre un ancien prénom : il le garde
+    var cree = (BZ.PERSOS || []).some(function (p) {
+      return p.nom === nom;
+    });
+    return (!cree && BZ.ANCIENS_NOMS[nom]) || nom;
   }
   /* Une partie écrite avec d'anciennes armes reste jouable après une modification de armes.js. */
   function reparer(e) {
